@@ -1,0 +1,15 @@
+# Local secrets and editor files
+.env
+.env.*
+!.env.example
+serviceAccountKey.json
+firebase-sdk*.json
+node_modules/
+.DS_Store
+.firebase/
+.vscode/
+.idea/
+dist/
+build/
+coverage/
+*.log

@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "test": "node --test tests/crypto/cipher-helpers.test.mjs tests/crypto/file-crypto.test.mjs tests/crypto/aes-text.test.mjs tests/auth/sign-in-errors.test.mjs tests/auth/sign-in-validation.test.mjs"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0"
+  }
+}

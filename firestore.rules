@@ -1,0 +1,101 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedInAs(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function accountIsActive(userId) {
+      let profile = /databases/$(database)/documents/users/$(userId);
+      return !exists(profile) || get(profile).data.get('disabled', false) != true;
+    }
+
+    function validProfile(userId) {
+      return request.resource.data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'photoURL', 'lastSeenAt', 'disabled', 'role'
+        ])
+        && request.resource.data.keys().hasAll([
+          'uid', 'email', 'displayName', 'photoURL', 'lastSeenAt'
+        ])
+        && request.resource.data.uid == userId
+        && request.resource.data.email is string
+        && request.resource.data.displayName is string
+        && request.resource.data.photoURL is string
+        && request.resource.data.lastSeenAt is timestamp;
+    }
+
+    function validFileMetadata(userId) {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'ownerUid', 'fileName', 'contentType', 'size', 'salt', 'iv', 'createdAt'
+        ])
+        && data.keys().hasAll([
+          'ownerUid', 'fileName', 'contentType', 'size', 'salt', 'iv', 'createdAt'
+        ])
+        && data.ownerUid == userId
+        && data.fileName is string
+        && data.fileName.size() > 0
+        && data.fileName.size() <= 255
+        && data.contentType is string
+        && data.contentType.size() <= 128
+        && data.size is int
+        && data.size >= 0
+        && data.size <= 20 * 1024 * 1024
+        && data.salt is string
+        && data.salt.size() == 24
+        && data.iv is string
+        && data.iv.size() == 16
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow read: if signedInAs(userId) && accountIsActive(userId);
+      allow create: if signedInAs(userId)
+        && accountIsActive(userId)
+        && validProfile(userId)
+        && request.resource.data.get('disabled', false) == false
+        && request.resource.data.get('role', 'user') == 'user';
+      allow update: if signedInAs(userId)
+        && accountIsActive(userId)
+        && validProfile(userId)
+        && request.resource.data.get('disabled', false) == resource.data.get('disabled', false)
+        && request.resource.data.get('role', resource.data.get('role', 'user'))
+          == resource.data.get('role', 'user');
+      allow delete: if signedInAs(userId) && accountIsActive(userId);
+
+      match /activity/{activityId} {
+        allow read: if signedInAs(userId) && accountIsActive(userId);
+        allow delete: if signedInAs(userId) && accountIsActive(userId);
+        allow create: if signedInAs(userId) && accountIsActive(userId)
+          && request.resource.data.keys().hasOnly([
+            'operation', 'algorithm', 'status', 'occurredAt', 'createdAt'
+          ])
+          && request.resource.data.operation in ['Encryption', 'Decryption']
+          && request.resource.data.algorithm in [
+            'Caesar Cipher',
+            'Monoalphabetic Substitution',
+            'Amharic Caesar Cipher',
+            'Amharic Monoalphabetic Substitution',
+            'AES-256-GCM'
+          ]
+          && request.resource.data.status == 'Completed'
+          && request.resource.data.occurredAt is string
+          && request.resource.data.createdAt is timestamp;
+        allow update: if false;
+      }
+
+      match /files/{fileId} {
+        allow read, delete: if signedInAs(userId) && accountIsActive(userId);
+        allow create: if signedInAs(userId) && accountIsActive(userId)
+          && validFileMetadata(userId);
+        allow update: if false;
+      }
+    }
+
+    // Deny every path not explicitly allowed above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

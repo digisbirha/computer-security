@@ -1,0 +1,1137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F4F7FB">
+    <meta name="description" content="Explore classical cryptography and encrypt messages with SecureText's interactive encryption studio.">
+    <title>SecureText | Understand Cryptography</title>
+    <script>
+        (() => {
+            const storageKey = "securetext.theme.v1";
+            let savedTheme = null;
+            try {
+                const storedTheme = localStorage.getItem(storageKey);
+                if (storedTheme === "light" || storedTheme === "dark") savedTheme = storedTheme;
+            } catch (error) {
+                console.warn("Could not read the saved theme; using the system preference.", error);
+            }
+
+            const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            const theme = savedTheme || (systemPrefersDark ? "dark" : "light");
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.dataset.themePreference = savedTheme ? "manual" : "system";
+            document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#F4F7FB" : "#071B2D";
+        })();
+    </script>
+    <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<script>document.body.dataset.theme = document.documentElement.dataset.theme;</script>
+<header class="site-header">
+    <div class="nav-shell">
+        <a class="brand" href="#home" aria-label="SecureText home">
+            <span class="brand-mark" aria-hidden="true">
+                <img src="assets/images/securetext-header-footer-logo.png" alt="">
+            </span>
+            <span class="brand-word">secure<span>text</span></span>
+        </a>
+        <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#studio">Encryption Studio</a>
+            <a href="#algorithms">Algorithms</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#about">About</a>
+            <a href="#documentation">Documentation</a>
+        </nav>
+        <div class="nav-controls">
+            <div class="header-tools">
+                <div class="language-switch" role="group" aria-label="Select language">
+                    <button id="languageEnglish" type="button" data-language="en" aria-pressed="true">English</button>
+                    <button id="languageAmharic" type="button" data-language="am" aria-pressed="false">አማርኛ</button>
+                </div>
+                <label class="visually-hidden" for="languageSelect">Select language</label>
+                <select id="languageSelect" class="visually-hidden" aria-label="Select language" tabindex="-1">
+                    <option value="en">English</option>
+                    <option value="am">አማርኛ</option>
+                </select>
+                <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true" title="Switch to dark theme" data-theme="light">
+                    <span class="theme-toggle-track" aria-hidden="true">
+                        <span class="theme-mode-icon theme-moon"><svg viewBox="0 0 24 24" fill="none"><path d="M19.2 15.1A8.1 8.1 0 0 1 8.9 4.8 8.6 8.6 0 1 0 19.2 15.1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m16.7 4.2.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5.5-1.5Z" fill="currentColor"/></svg></span>
+                        <span class="theme-mode-icon theme-sun"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2M12 19.2v2M21.2 12h-2M4.8 12h-2m15.72-6.52-1.42 1.42M6.9 17.1l-1.42 1.42m13.04 0-1.42-1.42M6.9 6.9 5.48 5.48" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                        <span class="theme-toggle-thumb"></span>
+                    </span>
+                </button>
+                <script>
+                    (() => {
+                        const button = document.getElementById("themeToggle");
+                        const theme = document.documentElement.dataset.theme;
+                        const nextTheme = theme === "light" ? "dark" : "light";
+                        button.dataset.theme = theme;
+                        button.setAttribute("aria-label", `Switch to ${nextTheme} theme`);
+                        button.setAttribute("title", `Switch to ${nextTheme} theme`);
+                        button.setAttribute("aria-pressed", String(theme === "light"));
+                    })();
+                </script>
+                <button id="accountButton" class="button button-quiet account-button" type="button" aria-haspopup="dialog" aria-controls="accountDialog">
+                    <span aria-hidden="true">◉</span> <span id="accountButtonLabel">Sign in</span>
+                </button>
+            </div>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">
+                <span></span><span></span>
+            </button>
+        </div>
+    </div>
+    <div id="readingProgress" class="reading-progress" aria-hidden="true"><span></span></div>
+</header>
+
+<main>
+    <section class="page-view" id="home" data-page-view aria-labelledby="hero-title">
+    <section class="hero page-width" aria-labelledby="hero-title">
+        <div class="hero-copy">
+            <p class="eyebrow"><span class="live-dot"></span> Your Security, Our Priority</p>
+            <h1 id="hero-title">Secure Your<br>Messages.<br><span>Understand<br>Cryptography.</span></h1>
+            <p class="hero-description">Explore classical ciphers, Ethiopic character mapping, and AES-GCM through hands-on tools built for learning and experimentation.</p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="#studio"><span class="hero-cta-icon" aria-hidden="true">⌑</span> Start Encrypting <span aria-hidden="true">→</span></a>
+                <a class="button button-quiet" href="#algorithms"><span class="play-icon" aria-hidden="true">▶</span> Explore Algorithms</a>
+            </div>
+            <div class="home-feature-list" aria-label="Platform capabilities">
+                <div class="home-feature"><span class="home-feature-icon" aria-hidden="true">◈</span><span><strong>Learn Cryptography</strong><small>Interactive labs</small></span></div>
+                <div class="home-feature"><span class="home-feature-icon" aria-hidden="true">↯</span><span><strong>Encrypt &amp; Decrypt</strong><small>English and Amharic</small></span></div>
+                <div class="home-feature"><span class="home-feature-icon" aria-hidden="true">◇</span><span><strong>Modern Protection</strong><small>AES-256-GCM</small></span></div>
+                <div class="home-feature"><span class="home-feature-icon" aria-hidden="true">⌑</span><span><strong>Private by Design</strong><small>Runs in your browser</small></span></div>
+            </div>
+        </div>
+        <div class="hero-art">
+            <div class="art-grid"></div>
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="security-platform" aria-hidden="true"><span></span></div>
+            <button id="replayHeroFlow" class="flow-replay" type="button" title="Replay security flow" aria-label="Replay security flow"><span aria-hidden="true">↻</span></button>
+            <span id="heroFlowStatus" class="visually-hidden" role="status" aria-live="polite">Security flow ready.</span>
+            <span class="float-token token-a" aria-hidden="true">010101<br>010010<br>010101</span>
+            <span class="float-token token-b" aria-hidden="true">&lt;/&gt;</span>
+            <span class="float-token token-c" aria-hidden="true">◎</span>
+            <span class="art-node node-a" aria-hidden="true"></span><span class="art-node node-b" aria-hidden="true"></span>
+            <svg class="shield-art" viewBox="0 0 420 450" fill="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="shieldFill" x1="82" y1="66" x2="337" y2="373" gradientUnits="userSpaceOnUse"><stop stop-color="#102C45"/><stop offset=".52" stop-color="#071B2D"/><stop offset="1" stop-color="#0B2540"/></linearGradient>
+                    <linearGradient id="shieldStroke" x1="82" y1="71" x2="345" y2="370" gradientUnits="userSpaceOnUse"><stop stop-color="#48D6E8"/><stop offset=".48" stop-color="#2583E8"/><stop offset="1" stop-color="#087E8B"/></linearGradient>
+                    <linearGradient id="lockFill" x1="155" y1="189" x2="267" y2="316" gradientUnits="userSpaceOnUse"><stop stop-color="#153650"/><stop offset="1" stop-color="#0B2540"/></linearGradient>
+                    <radialGradient id="coreGlow"><stop stop-color="#F8FAFC"/><stop offset=".28" stop-color="#48D6E8" stop-opacity=".72"/><stop offset="1" stop-color="#087E8B" stop-opacity="0"/></radialGradient>
+                    <filter id="shieldGlow" x="22" y="20" width="376" height="412" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="9" result="blur"/><feComposite in="SourceGraphic" in2="blur" operator="over"/></filter>
+                </defs>
+                <ellipse cx="211" cy="385" rx="148" ry="34" fill="url(#coreGlow)" opacity=".8"/>
+                <path d="M210 50 337 103v93c0 82-52 143-127 180-75-37-127-98-127-180v-93l127-53Z" fill="#2583E8" opacity=".13" filter="url(#shieldGlow)"/>
+                <path d="M210 58 329 108v87c0 77-48 133-119 169-71-36-119-92-119-169v-87l119-50Z" fill="url(#shieldFill)" stroke="url(#shieldStroke)" stroke-width="5"/>
+                <path d="M210 79 309 121v74c0 65-40 112-99 144-59-32-99-79-99-144v-74l99-42Z" stroke="#48D6E8" stroke-opacity=".3" stroke-width="1.5"/>
+                <path d="M172 203v-17c0-22 17-40 38-40s38 18 38 40v17" stroke="#48D6E8" stroke-width="8" stroke-linecap="round"/>
+                <rect x="151" y="196" width="118" height="105" rx="17" fill="url(#lockFill)" stroke="#48D6E8" stroke-width="3"/>
+                <path d="M151 213c0-9.4 7.6-17 17-17h84c9.4 0 17 7.6 17 17v9H151v-9Z" fill="#087E8B" fill-opacity=".16"/>
+                <circle cx="210" cy="244" r="17" fill="#071B2D" stroke="#16A66A" stroke-width="3"/><path d="m206 255 4-11 4 11h-8Z" fill="#48D6E8"/>
+                <path d="M105 329c29 24 65 43 105 63 40-20 76-39 105-63" stroke="#18bff2" stroke-opacity=".27" stroke-width="2" stroke-dasharray="4 8"/>
+                <circle cx="210" cy="385" r="5" fill="#a4fbff"/><circle cx="210" cy="385" r="12" stroke="#33dafa" stroke-opacity=".48"/>
+            </svg>
+            <div class="art-caption"><span class="caption-check">✓</span><span><strong>Message secured</strong><small>Encryption layer active</small></span><span class="caption-signal"><i></i><i></i><i></i><i></i></span></div>
+        </div>
+    </section>
+
+    <section class="home-stats page-width" aria-label="SecureText capabilities at a glance">
+        <div class="home-stat"><span class="home-stat-icon" aria-hidden="true">◉</span><span><strong>03</strong><small>Algorithms</small></span></div>
+        <div class="home-stat"><span class="home-stat-icon" aria-hidden="true">⌁</span><span><strong>245</strong><small>Ethiopic forms</small></span></div>
+        <div class="home-stat"><span class="home-stat-icon" aria-hidden="true">◇</span><span><strong>256-bit</strong><small>AES-GCM key</small></span></div>
+        <div class="home-stat"><span class="home-stat-icon" aria-hidden="true">↗</span><span><strong>Local</strong><small>Message processing</small></span></div>
+    </section>
+    </section>
+
+    <section class="page-view" id="studio" data-page-view aria-labelledby="studio-title" hidden>
+    <section class="studio-section section-space" aria-labelledby="studio-title">
+        <div class="section-heading page-width">
+            <p class="eyebrow">ENCRYPTION STUDIO <span class="heading-line"></span></p>
+            <h2 id="studio-title">Your message. Your key. <span>Your experiment.</span></h2>
+            <p>Try a cipher, see the result, and follow the transformation yourself.</p>
+        </div>
+        <div class="studio-layout page-width">
+            <aside class="studio-aside">
+                <span class="aside-index">01 / INTERACTIVE LAB</span>
+                <h3>Make the abstract<br>feel tangible.</h3>
+                <p>Choose an algorithm, set a key, and explore how a message changes from plain text to ciphertext.</p>
+                    <div class="aside-note"><span class="note-icon">i</span><span>Caesar and substitution transform English A–Z letters for learning. AES-256-GCM protects UTF-8 text with authenticated encryption.</span></div>
+            </aside>
+            <div class="container" aria-label="Advanced encryption workspace">
+                <div class="studio-topline"><span><span class="live-dot"></span> SECURETEXT ENCRYPTION STUDIO</span><span class="studio-topline-actions"><a class="activity-shortcut" href="#activity-history">Activity history <span aria-hidden="true">↘</span></a><span class="local-label">LOCAL SESSION <span>●</span></span></span></div>
+                <div class="settings">
+                    <div class="field">
+                        <label for="cipher">Cipher type</label>
+                        <select id="cipher">
+                            <option value="caesar">Caesar Cipher</option>
+                            <option value="mono">Monoalphabetic Substitution</option>
+                            <option value="am-caesar">Amharic Caesar Cipher</option>
+                            <option value="am-mono">Amharic Monoalphabetic Substitution</option>
+                            <option value="aes">AES-256-GCM</option>
+                        </select>
+                    </div>
+                    <div class="field key-field">
+                        <label for="key">Dynamic key configuration</label>
+                        <div class="key-control-row">
+                            <input type="number" id="key" min="0" max="25" value="3" aria-describedby="keyHint">
+                            <button id="generateKeyBtn" class="button key-generate" type="button" hidden><span aria-hidden="true">⟳</span> Generate key</button>
+                        </div>
+                        <input id="keySlider" class="key-slider" type="range" min="0" max="25" value="3" aria-label="Caesar cipher shift value">
+                        <small id="keyHint">Shift value: 3 (0–25).</small>
+                    </div>
+                    <div class="field iterations-field" id="iterationsField" hidden>
+                        <label for="iterations">PBKDF2 iterations</label>
+                        <input id="iterations" type="number" min="100000" max="2000000" step="10000" value="600000" inputmode="numeric" aria-describedby="iterationsHint">
+                        <small id="iterationsHint">SHA-256 · 600,000 iterations · 16-byte salt</small>
+                    </div>
+                </div>
+                <details id="amharicMapping" class="amharic-mapping" hidden>
+                    <summary>Show Ethiopic character mapping</summary>
+                    <p id="amharicMappingStatus" role="status" aria-live="polite"></p>
+                    <div id="amharicMappingGrid" class="amharic-mapping-grid" dir="ltr"></div>
+                </details>
+                <div class="workspace-toolbar">
+                    <div class="workspace-main-actions">
+                        <button id="encryptBtn" class="button button-primary" type="button"><span aria-hidden="true">⌑</span> Encrypt</button>
+                        <button id="decryptBtn" class="button button-secondary" type="button"><span aria-hidden="true">↶</span> Decrypt</button>
+                    </div>
+                    <div class="workspace-utility-actions" aria-label="Workspace actions">
+                        <button id="copyBtn" class="button button-utility" type="button" title="Copy ciphertext"><span aria-hidden="true">▣</span><span>Copy</span></button>
+                            <button id="saveRecordButton" class="button button-utility" type="button" title="Save encrypted output on this device"><span aria-hidden="true">▤</span><span>Save</span></button>
+                        <button id="pasteBtn" class="button button-utility" type="button" title="Paste into plaintext"><span aria-hidden="true">▤</span><span>Paste</span></button>
+                        <button id="downloadBtn" class="button button-utility" type="button" title="Download ciphertext"><span aria-hidden="true">↓</span><span>Download TXT</span></button>
+                        <button id="swapBtn" class="button button-utility" type="button" title="Swap plaintext and ciphertext"><span aria-hidden="true">⇄</span><span>Swap</span></button>
+                        <button id="clearBtn" class="button button-utility" type="button" title="Clear both editors"><span aria-hidden="true">×</span><span>Clear</span></button>
+                        <button id="resetBtn" class="button button-utility" type="button" title="Reset the workspace"><span aria-hidden="true">↺</span><span>Reset</span></button>
+                    </div>
+                </div>
+                <div class="editor-grid">
+                    <section class="editor-panel" aria-labelledby="plainLabel">
+                        <div class="editor-heading">
+                            <label id="plainLabel" for="plainText">Plaintext <span class="editor-state">INPUT</span></label>
+                            <div class="editor-count" aria-live="polite"><span id="plainCount">0 characters</span><span id="plainWords">0 words</span></div>
+                        </div>
+                        <textarea id="plainText" dir="auto" spellcheck="false" placeholder="Enter your message here..."></textarea>
+                        <div class="editor-foot"><span>Readable message</span><span>UTF-8 TEXT</span></div>
+                    </section>
+                    <section class="editor-panel output-panel" aria-labelledby="cipherLabel">
+                        <div class="editor-heading">
+                            <label id="cipherLabel" for="cipherText">Ciphertext <span class="editor-state">OUTPUT</span></label>
+                            <div class="editor-count" aria-live="polite"><span id="cipherCount">0 characters</span><span id="cipherWords">0 words</span></div>
+                        </div>
+                        <textarea id="cipherText" dir="auto" spellcheck="false" placeholder="Encrypted output or ciphertext to decrypt..."></textarea>
+                        <div class="editor-foot"><span>Encrypted message</span><span>UTF-8 TEXT</span></div>
+                    </section>
+                </div>
+                <section class="file-encryption" aria-labelledby="fileEncryptionTitle">
+                    <div class="file-encryption-heading">
+                        <div>
+                            <span class="file-encryption-kicker">AES-256-GCM</span>
+                            <h3 id="fileEncryptionTitle">Protect any file format</h3>
+                        </div>
+                        <span class="file-local-badge"><i aria-hidden="true"></i> PROCESSED LOCALLY</span>
+                    </div>
+                    <div class="file-mode-switch" role="group" aria-label="Choose file operation">
+                        <button id="fileEncryptMode" type="button" aria-pressed="true">Encrypt file</button>
+                        <button id="fileDecryptMode" type="button" aria-pressed="false">Decrypt file</button>
+                    </div>
+                    <div class="file-format-strip" aria-label="Supported file formats">
+                        <span><i aria-hidden="true">TXT</i> Text</span>
+                        <span><i aria-hidden="true">PDF</i> PDF</span>
+                        <span><i aria-hidden="true">PPT</i> PowerPoint</span>
+                        <span><i aria-hidden="true">IMG</i> Images</span>
+                        <span><i aria-hidden="true">DOC</i> Documents</span>
+                        <span><i aria-hidden="true">ZIP</i> Archives</span>
+                        <span><i aria-hidden="true">ANY</i> Other formats</span>
+                    </div>
+                    <div class="file-workspace-grid">
+                    <input id="fileInput" class="visually-hidden" type="file" accept="*/*" aria-label="Choose a file to encrypt">
+                    <label id="fileDropzone" class="file-dropzone" for="fileInput">
+                        <span class="file-drop-icon" aria-hidden="true">⇧</span>
+                        <span class="file-drop-copy"><strong id="fileDropTitle">Choose a file</strong><small id="fileDropHint">PDF, PowerPoint, images &amp; more · up to 100 MB</small></span>
+                        <span class="file-browse-button">Browse files</span>
+                    </label>
+                    <div id="fileSelection" class="file-selection" hidden>
+                        <span id="fileTypeBadge" class="file-selection-icon" aria-hidden="true">FILE</span>
+                        <img id="filePreview" class="file-preview" alt="" hidden>
+                        <span class="file-selection-copy"><strong id="fileName">No file selected</strong><small id="fileDetails"></small></span>
+                        <button id="removeFile" class="file-remove" type="button" title="Remove selected file" aria-label="Remove selected file">×</button>
+                    </div>
+                    <div class="file-password-field">
+                        <label for="filePassword">Encryption password</label>
+                        <div class="file-password-control">
+                            <input id="filePassword" type="password" minlength="8" autocomplete="new-password" placeholder="Use at least 8 characters" aria-describedby="filePasswordHint">
+                            <button id="toggleFilePassword" class="file-password-toggle" type="button" aria-label="Show password" aria-pressed="false" title="Show password"><span aria-hidden="true">◉</span></button>
+                        </div>
+                        <small id="filePasswordHint">Keep this password to decrypt. It is never stored.</small>
+                    </div>
+                    <div class="file-operation-row">
+                        <span id="fileStatus" class="file-status" role="status" aria-live="polite">Ready for a file.</span>
+                        <button id="fileEncryptBtn" class="button button-primary" type="button" disabled><span aria-hidden="true">⌑</span> Encrypt &amp; download</button>
+                        <button id="fileDecryptBtn" class="button button-primary" type="button" hidden disabled><span aria-hidden="true">↶</span> Decrypt &amp; download</button>
+                    </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <section class="activity-section section-space" id="activity-history" aria-labelledby="activity-title">
+        <div class="page-width">
+            <div class="section-heading section-heading-row activity-heading">
+                <div><p class="eyebrow">LOCAL OPERATION LOG <span class="heading-line"></span></p><h2 id="activity-title">Encryption activity.<br><span>Nothing more.</span></h2></div>
+                <p>Review completed operations in this browser. Search or filter by operation and algorithm.</p>
+            </div>
+
+            <aside class="history-privacy" aria-label="Activity history privacy">
+                <span class="history-privacy-icon" aria-hidden="true">✓</span>
+                <div><strong>Private by design</strong><p>History is saved only in this browser’s local storage and contains operation type, algorithm, date/time, and status. Plaintext, ciphertext, and cryptographic keys are never recorded or uploaded.</p></div>
+                <span class="history-local-badge"><i></i> THIS BROWSER ONLY</span>
+            </aside>
+
+            <div class="history-toolbar">
+                <div class="history-count-group"><span id="historyCount" role="status" aria-live="polite">0 operations</span><span class="history-count-caption">METADATA ONLY</span></div>
+                <div class="history-controls">
+                    <label class="visually-hidden" for="historySearch">Search operation history</label>
+                    <input id="historySearch" type="search" placeholder="Search operation or algorithm..." autocomplete="off">
+                    <label class="visually-hidden" for="historyFilter">Filter by operation type</label>
+                    <select id="historyFilter"><option value="all">All operations</option><option value="Encryption">Encryption</option><option value="Decryption">Decryption</option></select>
+                    <button id="clearHistory" class="button button-utility history-clear" type="button" disabled><span aria-hidden="true">×</span> Clear history</button>
+                </div>
+            </div>
+
+            <div id="historyEmpty" class="history-empty">
+                <span class="history-empty-icon" aria-hidden="true">⌁</span>
+                <h3 id="historyEmptyTitle">No activity yet</h3>
+                <p id="historyEmptyText">Completed encryption and decryption operations will appear here. Your messages and keys stay out of the log.</p>
+                <button id="resetHistoryFilters" class="button button-utility" type="button" hidden>Reset search and filters</button>
+            </div>
+
+            <div class="history-table-wrap" id="historyTableWrap" hidden>
+                <table class="history-table">
+                    <caption>SecureText completed operation history. Only operation metadata is stored.</caption>
+                    <thead><tr><th scope="col">Operation</th><th scope="col">Algorithm</th><th scope="col">Date and time</th><th scope="col">Status</th></tr></thead>
+                    <tbody id="historyRows"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    </section>
+
+    <section class="page-view" id="algorithms" data-page-view aria-labelledby="algorithms-title" hidden>
+    <nav class="algorithm-view-nav page-width" aria-label="Algorithm learning views">
+        <a href="#algorithm-overview">Overview</a>
+        <a href="#caesar-learning">Caesar</a>
+        <a href="#mono-learning">Substitution</a>
+        <a href="#aes-learning">AES-GCM</a>
+        <a href="#amharic-learning">Amharic</a>
+    </nav>
+    <section class="caesar-lab-section section-space" id="caesar-learning" data-algorithm-panel hidden aria-labelledby="caesar-lab-title">
+        <div class="caesar-layout">
+            <div class="caesar-content">
+            <div class="caesar-hero">
+                <div class="caesar-breadcrumb"><a href="#algorithms">Algorithms</a><span aria-hidden="true">›</span><strong>Caesar Cipher</strong></div>
+                <div class="caesar-hero-copy">
+                    <p class="caesar-hero-kicker">CLASSICAL SHIFT CIPHER</p>
+                    <h2 id="caesar-lab-title">Caesar <span>Cipher</span></h2>
+                    <p>A simple shift turns readable letters into encrypted text. Move the key, trace each letter, and see the transformation live.</p>
+                    <nav class="caesar-hero-tabs" aria-label="Caesar cipher sections">
+                        <a class="is-active" href="#caesar-learning">Try Yourself</a>
+                        <a href="#demo-title">Interactive Tool</a>
+                        <a href="#alphabetMap">Alphabet Chart</a>
+                        <a href="#caesar-security-note">Use Cases</a>
+                    </nav>
+                </div>
+                <div class="caesar-hero-art" aria-hidden="true">
+                    <span class="caesar-letter caesar-letter-a">A</span>
+                    <span class="caesar-letter caesar-letter-d">D</span>
+                    <span class="caesar-shift-lock"><i></i></span>
+                    <span class="caesar-art-quote">“Shift. Encrypt. Protect.”</span>
+                </div>
+            </div>
+
+            <div class="caesar-controls">
+                <div class="lab-control-panel">
+                    <div class="lab-control-heading"><label for="labShift">Shift key</label><output id="labShiftValue" for="labShift">+3</output></div>
+                    <input id="labShift" class="lab-shift-slider" type="range" min="0" max="25" value="3" aria-label="Caesar cipher shift key">
+                    <div class="shift-scale"><span>0</span><span>25</span></div>
+                </div>
+                <div class="selected-mapping" aria-live="polite" aria-label="Selected alphabet mapping">
+                    <span class="selection-label">SELECTED MAPPING</span>
+                    <div class="selection-equation"><strong id="selectedMapOriginal">A</strong><span>maps to</span><strong id="selectedMapShifted">D</strong></div>
+                    <span id="selectedMapHint" class="selection-hint">Shifted forward by 3</span>
+                </div>
+            </div>
+
+            <div class="alphabet-card">
+                <div class="alphabet-card-heading">
+                    <div><span class="lab-index">01</span><h3>Alphabet shift reference</h3></div>
+                    <span class="mapping-instruction">Select any letter pair to highlight it</span>
+                </div>
+                <div class="alphabet-map-scroll" aria-label="Scrollable alphabet mapping">
+                    <div id="alphabetMap" class="alphabet-map" aria-label="Original alphabet mapped to shifted alphabet"></div>
+                </div>
+                <div class="alphabet-legend"><span><i class="legend-dot original-dot"></i> Original alphabet</span><span><i class="legend-dot shifted-dot"></i> Shifted alphabet</span><span class="map-mobile-hint">Swipe to view all 26 letters</span></div>
+            </div>
+
+            <div class="caesar-lab-grid">
+                <section class="demo-panel" aria-labelledby="demo-title">
+                    <div class="demo-panel-heading">
+                        <div><span class="lab-index">02</span><h3 id="demo-title">Trace a message</h3></div>
+                        <div class="demo-mode-switch" role="group" aria-label="Choose encryption or decryption">
+                            <button id="demoEncryptMode" type="button" aria-pressed="true">Encrypt</button>
+                            <button id="demoDecryptMode" type="button" aria-pressed="false">Decrypt</button>
+                        </div>
+                    </div>
+                    <div class="demo-message-row">
+                        <div class="demo-input-field"><label id="demoInputLabel" for="demoInput">Plaintext</label><input id="demoInput" type="text" maxlength="240" value="HELLO" autocomplete="off" spellcheck="false"></div>
+                        <span class="demo-direction" aria-hidden="true">→</span>
+                        <div class="demo-output-field"><span id="demoOutputLabel">Ciphertext</span><output id="demoOutput" aria-live="polite">KHOOR</output></div>
+                    </div>
+                    <div class="step-heading"><span>LETTER-BY-LETTER TRANSFORMATION</span><span id="demoStepSummary">5 letters</span></div>
+                    <div id="demoSteps" class="demo-steps" aria-live="polite"></div>
+                    <p class="demo-note">Letters change position; spaces, numbers, punctuation, and letter case stay intact. Step details show up to 40 characters.</p>
+                </section>
+
+                <aside class="cipher-notes" aria-label="Caesar cipher explanation" id="caesar-security-note">
+                    <div class="cipher-notes-intro"><span class="lab-index">03</span><h3>One key. A whole new alphabet.</h3><p>The key <em>k</em> sets how many places each letter moves. When the shift passes Z, it wraps around to A.</p></div>
+                    <div class="formula-list">
+                        <div class="formula-row"><span>ENCRYPT</span><code>E(x) = (x + k) mod 26</code></div>
+                        <div class="formula-row"><span>DECRYPT</span><code>D(x) = (x - k) mod 26</code></div>
+                    </div>
+                    <div class="security-note">
+                        <h4>Good for learning. Not for secrecy.</h4>
+                        <p>It is simple to understand and quick to apply by hand, but letter patterns remain visible. There are only 26 possible shifts, so a brute-force search can test them all quickly. Never use it to protect real messages.</p>
+                    </div>
+                    <a class="text-link lab-try-link" href="#studio">Try a message in the Encryption Studio <span aria-hidden="true">→</span></a>
+                </aside>
+            </div>
+
+            <div class="caesar-feature-grid" aria-label="Caesar cipher highlights">
+                <article><span aria-hidden="true">✓</span><div><strong>Simple &amp; Fast</strong><small>Quick encryption with one shift</small></div></article>
+                <article><span aria-hidden="true">⌑</span><div><strong>Educational</strong><small>Learn modular arithmetic</small></div></article>
+                <article><span aria-hidden="true">◎</span><div><strong>Easy to Trace</strong><small>Follow every letter mapping</small></div></article>
+                <article><span aria-hidden="true">△</span><div><strong>Teaching Cipher</strong><small>For learning, not secrecy</small></div></article>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mono-lab-section section-space" id="mono-learning" data-algorithm-panel hidden aria-labelledby="mono-lab-title">
+        <div class="page-width">
+            <div class="section-heading section-heading-row mono-lab-heading">
+                <div>
+                    <p class="eyebrow">INTERACTIVE ALGORITHM LAB <span class="heading-line"></span></p>
+                    <h2 id="mono-lab-title">One alphabet in.<br><span>A new alphabet out.</span></h2>
+                </div>
+                <p>Build a substitution key, inspect its inverse, and watch each letter follow the same fixed mapping.</p>
+            </div>
+
+            <div class="mono-key-card">
+                <div class="mono-key-title"><span class="lab-index">01</span><div><h3>Your substitution alphabet</h3><p>Each A–Z letter must appear once. Its position defines the replacement.</p></div></div>
+                <div class="mono-key-controls">
+                    <label class="visually-hidden" for="monoKeyInput">26-letter substitution alphabet</label>
+                    <input id="monoKeyInput" type="text" maxlength="26" value="QWERTYUIOPASDFGHJKLZXCVBNM" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="monoKeyStatus monoKeyCount" aria-invalid="false">
+                    <button id="monoGenerateKey" class="button button-secondary" type="button"><span aria-hidden="true">⟳</span> Generate valid key</button>
+                </div>
+                <div class="mono-key-feedback"><span id="monoKeyStatus" class="mono-key-status" role="status" aria-live="polite">Valid key · 26 unique letters</span><span id="monoKeyCount">26 / 26 letters</span></div>
+            </div>
+
+            <div class="mono-selection-bar" aria-live="polite">
+                <span>SELECTED RELATIONSHIP</span>
+                <strong id="monoSelectedForward">A → Q</strong>
+                <span class="inverse-separator">INVERSE</span>
+                <strong id="monoSelectedInverse">Q → A</strong>
+                <span id="monoSelectionHint">Choose any mapping to follow it</span>
+            </div>
+
+            <div class="mono-mappings">
+                <section class="mono-mapping-card" aria-labelledby="monoForwardTitle">
+                    <div class="mono-card-heading"><span class="lab-index">02A</span><div><h3 id="monoForwardTitle">Encryption mapping</h3><p>Plaintext letter → cipher letter</p></div></div>
+                    <div class="mono-map-scroll" aria-label="Scrollable plaintext to ciphertext mapping">
+                        <div id="monoForwardMap" class="mono-map-grid" aria-label="Forward substitution mapping"></div>
+                    </div>
+                </section>
+                <section class="mono-mapping-card mono-inverse-card" aria-labelledby="monoInverseTitle">
+                    <div class="mono-card-heading"><span class="lab-index">02B</span><div><h3 id="monoInverseTitle">Inverse mapping</h3><p>Cipher letter → plaintext letter</p></div></div>
+                    <div class="mono-map-scroll" aria-label="Scrollable ciphertext to plaintext mapping">
+                        <div id="monoInverseMap" class="mono-map-grid" aria-label="Inverse substitution mapping"></div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="mono-explorer-grid">
+                <section class="demo-panel mono-demo-panel" aria-labelledby="monoDemoTitle">
+                    <div class="demo-panel-heading">
+                        <div><span class="lab-index">03</span><h3 id="monoDemoTitle">Follow the substitution</h3></div>
+                        <div class="demo-mode-switch" role="group" aria-label="Choose encryption or decryption">
+                            <button id="monoEncryptMode" type="button" aria-pressed="true">Encrypt</button>
+                            <button id="monoDecryptMode" type="button" aria-pressed="false">Decrypt</button>
+                        </div>
+                    </div>
+                    <div class="demo-message-row">
+                        <div class="demo-input-field"><label id="monoDemoInputLabel" for="monoDemoInput">Plaintext</label><input id="monoDemoInput" type="text" maxlength="240" value="HELLO" autocomplete="off" spellcheck="false"></div>
+                        <span class="demo-direction" aria-hidden="true">→</span>
+                        <div class="demo-output-field"><span id="monoDemoOutputLabel">Ciphertext</span><output id="monoDemoOutput" aria-live="polite">ITSSG</output></div>
+                    </div>
+                    <div class="step-heading"><span>LETTER-BY-LETTER TRANSFORMATION</span><span id="monoDemoStepSummary">5 letters</span></div>
+                    <div id="monoDemoSteps" class="demo-steps" aria-live="polite"></div>
+                    <p class="demo-note">Repeated letters always map to the same replacement. Spaces, punctuation, numbers, and letter case are preserved; step details show up to 40 characters.</p>
+                </section>
+
+                <aside class="cipher-notes mono-guide" aria-label="Monoalphabetic substitution principles">
+                    <div class="cipher-notes-intro"><span class="lab-index">04</span><h3>A fixed one-to-one substitution.</h3><p>The key pairs each plain letter with exactly one cipher letter. Decryption looks up the inverse pair.</p></div>
+                    <ol class="mono-principles">
+                        <li><span>1</span><p>Align A–Z with the 26-letter key.</p></li>
+                        <li><span>2</span><p>Replace each plaintext letter at the same position in the key.</p></li>
+                        <li><span>3</span><p>For decryption, find the cipher letter in the key and read the letter above it.</p></li>
+                    </ol>
+                    <div class="formula-list">
+                        <div class="formula-row"><span>ENCRYPT</span><code>E<sub>K</sub>(A<sub>i</sub>) = K<sub>i</sub></code></div>
+                        <div class="formula-row"><span>DECRYPT</span><code>D<sub>K</sub>(K<sub>i</sub>) = A<sub>i</sub></code></div>
+                    </div>
+                    <div class="security-note">
+                        <h4>A large keyspace, a familiar weakness.</h4>
+                        <p>There are 26! possible keys, but the cipher preserves letter frequencies and repeated patterns. Frequency analysis can use those clues to recover likely substitutions, so this is for learning—not modern security.</p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section class="aes-learning-section section-space" id="aes-learning" data-algorithm-panel hidden aria-labelledby="aes-learning-title">
+        <div class="page-width aes-page">
+            <div class="aes-hero">
+                <div class="aes-hero-copy">
+                    <p class="aes-hero-kicker">MODERN AUTHENTICATED ENCRYPTION</p>
+                    <h2 id="aes-learning-title">AES-GCM,<br><span>built for protection.</span></h2>
+                    <p>Combine AES-256 encryption with Galois/Counter Mode integrity to keep data confidential and detect any tampering.</p>
+                    <div class="aes-hero-actions">
+                        <a class="button aes-primary-action" href="#studio">Open Encryption Studio <span aria-hidden="true">→</span></a>
+                        <a class="button aes-secondary-action" href="#how-it-works">How It Works <span aria-hidden="true">⌁</span></a>
+                    </div>
+                    <div class="aes-feature-chips" aria-label="AES-GCM features">
+                        <span><i aria-hidden="true">✓</i> Confidentiality</span>
+                        <span><i aria-hidden="true">✓</i> Integrity</span>
+                        <span><i aria-hidden="true">⚡</i> High Performance</span>
+                        <span><i aria-hidden="true">⌑</i> Tamper-Proof</span>
+                    </div>
+                </div>
+                <div class="aes-hero-art" aria-hidden="true">
+                    <div class="aes-circuit-grid"></div>
+                    <span class="aes-orbit aes-orbit-a"></span>
+                    <span class="aes-orbit aes-orbit-b"></span>
+                    <span class="aes-shield"><span class="aes-shield-inner"></span></span>
+                    <span class="aes-lock"><i></i></span>
+                    <span class="aes-particle aes-particle-a"></span>
+                    <span class="aes-particle aes-particle-b"></span>
+                    <span class="aes-particle aes-particle-c"></span>
+                </div>
+            </div>
+            <div class="aes-guide-grid">
+                <article class="aes-guide-panel">
+                    <span class="lab-index">01 / WHAT IT DOES</span>
+                    <h3>Confidentiality and integrity</h3>
+                    <p>AES-256-GCM is a modern authenticated cipher. It encrypts the message and creates a 128-bit authentication tag. Decryption succeeds only when the password, ciphertext, nonce, and tag are valid.</p>
+                    <div class="formula-list">
+                        <div class="formula-row"><span>KEY</span><code>K = PBKDF2(password, salt, SHA-256, iterations, 256)</code></div>
+                        <div class="formula-row"><span>ENCRYPT</span><code>(C, T) = AES-GCM(K, IV, plaintext)</code></div>
+                        <div class="formula-row"><span>DECRYPT</span><code>plaintext = AES-GCM⁻¹(K, IV, C, T)</code></div>
+                    </div>
+                </article>
+                <article class="aes-guide-panel">
+                    <span class="lab-index">02 / KEY AND PACKAGE</span>
+                    <h3>Password in, portable package out</h3>
+                    <p>A password is stretched into a 256-bit key with PBKDF2-SHA-256 and a fresh random 16-byte salt. Every encryption also uses a fresh 12-byte IV. The output is a versioned JSON package that includes the salt, IV, iteration count, and authenticated ciphertext.</p>
+                    <p>Keep the password separate from the package. SecureText never writes passwords or message content to local history.</p>
+                </article>
+                <article class="aes-guide-panel aes-security-panel">
+                    <span class="lab-index">03 / SECURITY NOTES</span>
+                    <h3>Prefer AES-GCM for real data</h3>
+                    <p>Caesar has only 26 shifts; substitution preserves letter-frequency patterns. Both are useful for learning, but neither protects confidential information.</p>
+                    <p>AES-GCM is recommended here because it provides strong, standardized encryption plus tamper detection. Use a strong, unique password and trusted, maintained software for sensitive data; browser-side encryption cannot protect against a compromised device or page.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="amharic-learning-section section-space" id="amharic-learning" data-algorithm-panel hidden aria-labelledby="amharic-learning-title" lang="am">
+        <div class="amharic-page">
+            <div class="amharic-hero">
+                <div class="amharic-hero-copy">
+                    <p class="amharic-hero-kicker">ዘመናዊ የአማርኛ ምስጠራ መሣሪያ</p>
+                    <h2 id="amharic-learning-title">Amharic <span>Cipher</span></h2>
+                    <p>Encrypt and decrypt Amharic text using the supported Ethiopic character set.</p>
+                    <div class="amharic-feature-chips">
+                        <span><i aria-hidden="true">⌑</i> Secure</span>
+                        <span><i aria-hidden="true">⚡</i> Fast</span>
+                        <span><i aria-hidden="true">✓</i> Reliable</span>
+                    </div>
+                </div>
+                <div class="amharic-hero-art" aria-hidden="true">
+                    <span class="ethiopia-outline"></span>
+                    <span class="amharic-lock"><i></i></span>
+                    <div class="amharic-art-text"><strong>ኢትዮጵያ ፊደል</strong><small>ይህ ደህንነት!</small></div>
+                    <span class="ethiopia-rainbow"></span>
+                </div>
+            </div>
+            <div class="amharic-workspace">
+                <section class="amharic-tool-panel" aria-labelledby="amharic-tool-title">
+                    <div class="amharic-panel-heading">
+                        <div><span class="lab-index">04 / TRY IT YOURSELF</span><h3 id="amharic-tool-title">Amharic Cipher Tool</h3></div>
+                        <div class="amharic-mode-switch" role="group" aria-label="Choose encryption or decryption">
+                            <button id="amharicEncryptMode" type="button" aria-pressed="true">Encrypt</button>
+                            <button id="amharicDecryptMode" type="button" aria-pressed="false">Decrypt</button>
+                        </div>
+                    </div>
+                    <label for="amharicMessage">Enter your Amharic message:</label>
+                    <textarea id="amharicMessage" rows="4" dir="auto" maxlength="500" spellcheck="false" placeholder="ሙሉ ስም...">ምርጥ ተቋም</textarea>
+                    <div class="amharic-tool-options">
+                        <div class="amharic-field"><label for="amharicMethod">Choose a method:</label><select id="amharicMethod"><option value="am-caesar">Shift Cipher</option><option value="am-mono">Substitution Cipher</option></select></div>
+                        <div class="amharic-field"><label id="amharicKeyLabel" for="amharicKey">Shift Value:</label><input id="amharicKey" type="text" value="3"><button id="amharicGenerateKey" type="button" hidden>Generate key</button></div>
+                    </div>
+                    <div class="amharic-tool-actions"><button id="amharicRunBtn" class="button" type="button">Encrypt</button><button id="amharicClearBtn" class="button button-utility" type="button">Clear</button></div>
+                </section>
+                <section class="amharic-result-panel" aria-labelledby="amharic-result-title">
+                    <div class="amharic-result-heading"><div><span class="lab-index">05 / RESULT</span><h3 id="amharic-result-title">Cipher Result</h3></div><button id="amharicCopyBtn" type="button">Copy</button></div>
+                    <output id="amharicResult" aria-live="polite">አማርኛ ጽሑፍ</output>
+                </section>
+                <section class="amharic-samples-panel" aria-labelledby="amharic-samples-title">
+                    <div><span class="lab-index">06 / EXAMPLES</span><h3 id="amharic-samples-title">Sample Messages</h3></div>
+                    <button type="button" data-amharic-sample="ሰላም ዓለም">ሰላም ዓለም <span>→</span></button>
+                    <button type="button" data-amharic-sample="ኢትዮጵያ">ኢትዮጵያ <span>→</span></button>
+                    <button type="button" data-amharic-sample="ሙሉ የምስጠራ መልዕክት">ሙሉ የምስጠራ መልዕክት <span>→</span></button>
+                    <button type="button" data-amharic-sample="ምርጥ ተቋም">ምርጥ ተቋም <span>→</span></button>
+                </section>
+            </div>
+            <div class="amharic-guide-grid">
+                <article class="amharic-guide-panel">
+                    <span class="lab-index">01 / መሠረታዊ ሀሳብ</span><h3>ምስጠራ እና መፍታት</h3>
+                    <p>ምስጠራ ግልጽ መልዕክትን በአልጎሪዝምና በቁልፍ ወደ ሌላ ቅርጽ ይቀይራል። መፍታት ትክክለኛውን ቁልፍ ተጠቅሞ የመጀመሪያውን መልዕክት ይመልሳል።</p>
+                    <div class="amharic-flow"><span>ግልጽ ጽሑፍ</span><i aria-hidden="true">→</i><span>አልጎሪዝም + ቁልፍ</span><i aria-hidden="true">→</i><strong>ምስጢራዊ ጽሑፍ</strong></div>
+                </article>
+                <article class="amharic-guide-panel">
+                    <span class="lab-index">02 / የቄሳር ምስጠራ</span><h3>በተወሰነ ቁጥር ማንቀሳቀስ</h3>
+                    <p>245ቱ የተደገፉ ፊደላት በተደረደሩበት ቅደም ተከተል ይቆጠራሉ። ቁልፉ <em>k</em> የሚቀጥለውን ፊደል ይመርጣል፤ ከመጨረሻው በኋላ ወደ መጀመሪያው ይመለሳል።</p>
+                    <div class="amharic-formula"><code>E(x) = A[(i + k) mod 245]</code><code>D(y) = A[(j - k) mod 245]</code></div>
+                    <p>በዝርዝሩ ውስጥ የሌሉ ቁምፊዎች፣ ክፍተቶችና ሥርዓተ ነጥቦች እንዳሉ ይቆያሉ።</p>
+                </article>
+                <article class="amharic-guide-panel">
+                    <span class="lab-index">03 / የፊደል ምትክ</span><h3>ለእያንዳንዱ ፊደል አንድ ምትክ</h3>
+                    <p>ቁልፉ 245ቱን የተደገፉ ፊደላት እያንዳንዳቸውን አንድ ጊዜ ይይዛል። ምስጠራው በተመሳሳይ ቦታ ያለውን ቁምፊ ይተካል፤ መፍታት ተቃራኒውን ምትክ ይጠቀማል።</p>
+                    <div class="amharic-formula"><code>E(Aᵢ) = Kᵢ</code><code>D(Kᵢ) = Aᵢ</code></div>
+                    <p>የፊደል ድግግሞሽ ስለሚቀጥል ይህ ዘዴ ለትምህርት ብቻ ነው።</p>
+                </article>
+                <article class="amharic-guide-panel">
+                    <span class="lab-index">04 / AES-256-GCM</span><h3>ለዘመናዊ ውሂብ ጥበቃ</h3>
+                    <p>AES-GCM የጽሑፉን ሚስጥራዊነት ይጠብቃል፣ ማሻሻያ እንደተደረገበትም ያረጋግጣል። የተሳሳተ የይለፍ ቃል ወይም የተቀየረ ጥቅል መፍታትን ያስከሽፋል።</p>
+                    <p><code>TextEncoder</code> አማርኛን፣ እንግሊዝኛን፣ ቁጥሮችንና ምልክቶችን ወደ UTF-8 ባይቶች ይቀይራል። <code>TextDecoder</code> በትክክል ይመልሳቸዋል፤ ምንም ቁምፊ አይተረጎምም ወይም አይወገድም።</p>
+                </article>
+                <article class="amharic-guide-panel">
+                    <span class="lab-index">05 / ቁልፍ፣ SALT እና IV</span><h3>የይለፍ ቃል እና የዘፈቀደ እሴቶች</h3>
+                    <p>PBKDF2-SHA-256 የይለፍ ቃሉን ወደ 256-ቢት AES ቁልፍ ያወጣል። አዲስ salt የቁልፍ ማውጣቱን ይለያል፤ 12-ባይት IV በእያንዳንዱ ምስጠራ አዲስ መሆን አለበት። የይለፍ ቃሉ በታሪክ ወይም በአካባቢ ማከማቻ አይቀመጥም።</p>
+                    <p>ለእውነተኛ መረጃ AES-GCM ይጠቀሙ፤ ጠንካራ የይለፍ ቃል ይምረጡ እና ከተመሰጠረው ጥቅል ተለይቶ ያስቀምጡት።</p>
+                </article>
+                <article class="amharic-guide-panel amharic-limitations-panel">
+                    <span class="lab-index">06 / የተደገፈው ዝርዝር</span><h3>ሁሉም የኢትዮጵያ ፊደላት አንድ ፊደል ቤት አይደሉም</h3>
+                    <p>የሚከተለው ዝርዝር 35 የተመረጡ መደበኛ የሰባት ቅርጽ ቤተሰቦችን ብቻ ይይዛል። የተለዩ ቅርጾች፣ የግዕዝ ብቻ ፊደላት፣ የኢትዮጵያ ቁጥሮች፣ ሥርዓተ ነጥቦችና ሌሎች የUnicode ምልክቶች በጥንታዊ ምስጠራዎቹ አይቀየሩም። AES-GCM ግን ሁሉንም በUTF-8 ይደግፋል።</p>
+                    <details class="ethiopic-inventory"><summary>ሙሉውን የተደገፈ ፊደል ቤት ይመልከቱ (245)</summary><p id="ethiopicAlphabetDisplay" class="ethiopic-alphabet-display" dir="ltr"></p></details>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="algorithms-section section-space" id="algorithm-overview" data-algorithm-panel="overview" aria-labelledby="algorithms-title">
+        <div class="page-width">
+            <div class="algorithms-heading">
+                <div class="algorithms-heading-copy">
+                    <p class="eyebrow"><span class="algorithm-book-mark" aria-hidden="true">▤</span> CRYPTOGRAPHY FIELD GUIDE</p>
+                    <h2 id="algorithms-title">Compare the Classics.<br><span>Understand the Trade-offs.</span></h2>
+                    <p>Explore how substitution ciphers transform messages, use keys, and reveal different lessons about cryptographic security.</p>
+                    <span class="algorithm-heading-rule" aria-hidden="true"></span>
+                </div>
+                <div class="algorithms-field-art" aria-hidden="true">
+                    <div class="algorithm-map-dots"></div>
+                    <span class="algorithm-orbit algorithm-orbit-a"></span>
+                    <span class="algorithm-orbit algorithm-orbit-b"></span>
+                    <span class="algorithm-data-card algorithm-code-card">&lt;/&gt;</span>
+                    <span class="algorithm-data-card algorithm-binary-card">010101<br>001010<br>101001</span>
+                    <span class="algorithm-lock-scene"><span class="algorithm-lock-shackle"></span><span class="algorithm-lock-body"><i></i></span></span>
+                    <span class="algorithm-orbit algorithm-orbit-floor"></span>
+                </div>
+            </div>
+            <div class="comparison-card-grid" aria-label="Select a cipher for a focused comparison">
+                <button class="comparison-card is-active" type="button" data-algorithm="caesar" aria-pressed="true">
+                    <span class="comparison-card-top"><span>01 / SHIFT CIPHER</span><span class="comparison-glyph" aria-hidden="true">A → D</span></span>
+                    <h3>Caesar Cipher</h3>
+                    <p>One numeric key shifts every letter by the same number of places.</p>
+                    <span class="comparison-card-fact"><span>Keyspace</span><strong>26 shifts</strong></span>
+                    <span class="comparison-card-action">Focus comparison <span aria-hidden="true">↗</span></span>
+                    <span class="comparison-card-art caesar-card-art" aria-hidden="true"><span class="cipher-tile cipher-tile-a">A</span><span class="cipher-tile cipher-tile-b">B</span><span class="cipher-tile cipher-tile-c">C</span><span class="cipher-card-orbit">↻</span></span>
+                </button>
+                <button class="comparison-card" type="button" data-algorithm="mono" aria-pressed="false">
+                    <span class="comparison-card-top"><span>02 / SUBSTITUTION CIPHER</span><span class="comparison-glyph" aria-hidden="true">A → Q</span></span>
+                    <h3>Monoalphabetic Substitution</h3>
+                    <p>A shuffled alphabet assigns each plaintext letter one fixed replacement.</p>
+                    <span class="comparison-card-fact"><span>Keyspace</span><strong>26! mappings</strong></span>
+                    <span class="comparison-card-action">Focus comparison <span aria-hidden="true">↗</span></span>
+                    <span class="comparison-card-art mono-card-art" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span></span>
+                </button>
+            </div>
+
+            <div class="comparison-insight" aria-live="polite">
+                <div class="insight-mark" aria-hidden="true">↗</div>
+                <div class="comparison-insight-copy"><span id="comparisonInsightLabel">CURRENT FOCUS · CAESAR CIPHER</span><h3 id="comparisonInsightTitle">Simple to follow. Easy to exhaust.</h3><p id="comparisonInsightText">Only 26 shifts need to be tested. Its tiny keyspace makes brute force immediate, while letter-frequency patterns remain unchanged.</p></div>
+                <a id="comparisonLabLink" class="text-link" href="#caesar-learning">Explore the Caesar lab <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="comparison-matrix-wrap">
+                <table id="algorithmComparison" class="comparison-matrix" data-focus="caesar">
+                    <caption>Classical substitution cipher comparison</caption>
+                    <thead>
+                        <tr><th scope="col">Comparison criteria</th><th scope="col" data-algorithm="caesar">Caesar Cipher</th><th scope="col" data-algorithm="mono">Monoalphabetic Substitution</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Encryption method</th><td data-algorithm="caesar">Shift each letter forward by key <em>k</em>, wrapping at Z.</td><td data-algorithm="mono">Replace each letter using its position in the keyed alphabet.</td></tr>
+                        <tr><th scope="row">Decryption method</th><td data-algorithm="caesar">Shift each letter backward by <em>k</em>.</td><td data-algorithm="mono">Use the inverse key: find the cipher letter and return its paired plaintext letter.</td></tr>
+                        <tr><th scope="row">Key structure</th><td data-algorithm="caesar">One integer from 0 to 25.</td><td data-algorithm="mono">A permutation of A–Z with 26 unique letters.</td></tr>
+                        <tr><th scope="row">Keyspace</th><td data-algorithm="caesar">26 possible shifts (25 non-identity).</td><td data-algorithm="mono">26! possible alphabets, approximately 4.03 × 10<sup>26</sup>.</td></tr>
+                        <tr><th scope="row">Time complexity</th><td data-algorithm="caesar">O(n) for a message of <em>n</em> characters.</td><td data-algorithm="mono">O(n) with a precomputed forward or inverse lookup.</td></tr>
+                        <tr><th scope="row">Security weaknesses</th><td data-algorithm="caesar">Predictable shift; only 26 candidate keys.</td><td data-algorithm="mono">One-to-one mapping preserves frequency and repeated-letter patterns.</td></tr>
+                        <tr><th scope="row">Brute-force resistance</th><td data-algorithm="caesar"><span class="risk-label risk-high">Negligible</span> All shifts can be checked quickly.</td><td data-algorithm="mono"><span class="risk-label risk-mixed">Misleading</span> Huge keyspace, but analysis avoids exhaustive search.</td></tr>
+                        <tr><th scope="row">Frequency analysis</th><td data-algorithm="caesar"><span class="risk-label risk-high">Highly vulnerable</span> Letter frequencies are preserved.</td><td data-algorithm="mono"><span class="risk-label risk-high">Highly vulnerable</span> Frequencies are relabeled, not removed.</td></tr>
+                        <tr><th scope="row">Educational applications</th><td data-algorithm="caesar">Modular arithmetic, shifts, and wraparound.</td><td data-algorithm="mono">Substitution tables, inverse mappings, and statistical cryptanalysis.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="comparison-conclusion">
+                <span class="conclusion-icon" aria-hidden="true">!</span>
+                <div><span class="conclusion-label">THE SECURITY TAKEAWAY</span><h3>Both are classical substitution ciphers—not modern encryption.</h3><p>They are useful for understanding keys, transformations, and cryptanalysis, but neither is suitable for modern confidential communication. Use vetted, modern cryptographic protocols for real data.</p></div>
+            </div>
+        </div>
+    </section>
+    </section>
+
+    <section class="page-view" id="how-it-works" data-page-view aria-labelledby="process-title" hidden>
+    <section class="process-section section-space" aria-labelledby="process-title">
+        <div class="page-width workflow-layout">
+            <div class="section-heading workflow-heading">
+                <p class="eyebrow">HOW SECURETEXT WORKS <span class="heading-line"></span></p>
+                <h2 id="process-title">A message in.<br><span>A message understood.</span></h2>
+                <p>Follow both directions of the process. Choose a cipher, then select any step to see what happens and why.</p>
+            </div>
+
+            <figure class="workflow-illustration">
+                <img src="assets/images/encryption-flow.png" width="1400" height="700" alt="Encryption flow: a sender's plain text is encrypted with a secret key into cipher text, then decrypted by the receiver back into plain text." loading="lazy" decoding="async">
+            </figure>
+
+            <div class="workflow-toolbar">
+                <span>CHOOSE AN ALGORITHM</span>
+                <div class="workflow-algorithm-switch" role="group" aria-label="Choose an example cipher">
+                    <button id="workflowCaesar" type="button" aria-pressed="true">Caesar Cipher</button>
+                    <button id="workflowMono" type="button" aria-pressed="false">Monoalphabetic</button>
+                </div>
+            </div>
+
+            <div class="workflow-lanes">
+                <article class="workflow-lane" aria-labelledby="encryptionFlowTitle">
+                    <div class="workflow-lane-heading">
+                        <div class="workflow-lane-title"><span class="flow-index">01</span><div><h3 id="encryptionFlowTitle">Encryption</h3><p>Sender transforms the readable message</p></div></div>
+                        <div class="workflow-example"><span>EXAMPLE</span><strong id="workflowEncryptionExample">HELLO <i>→</i> KHOOR</strong></div>
+                    </div>
+                    <div class="workflow-track" aria-label="Encryption workflow">
+                        <button class="workflow-step is-active" type="button" data-flow="encryption" data-step="0" aria-pressed="true"><span class="workflow-step-number">01</span><strong>Plaintext</strong><small>Readable message</small></button>
+                        <span class="workflow-connector" aria-hidden="true"></span>
+                        <button class="workflow-step" type="button" data-flow="encryption" data-step="1" aria-pressed="false"><span class="workflow-step-number">02</span><strong>Key selection</strong><small>Choose the secret key</small></button>
+                        <span class="workflow-connector" aria-hidden="true"></span>
+                        <button class="workflow-step" type="button" data-flow="encryption" data-step="2" aria-pressed="false"><span class="workflow-step-number">03</span><strong>Algorithm</strong><small>Apply the cipher rule</small></button>
+                        <span class="workflow-connector" aria-hidden="true"></span>
+                        <button class="workflow-step" type="button" data-flow="encryption" data-step="3" aria-pressed="false"><span class="workflow-step-number">04</span><strong>Ciphertext</strong><small>Transformed message</small></button>
+                    </div>
+                </article>
+
+                <article class="workflow-lane workflow-decryption" aria-labelledby="decryptionFlowTitle">
+                    <div class="workflow-lane-heading">
+                        <div class="workflow-lane-title"><span class="flow-index">02</span><div><h3 id="decryptionFlowTitle">Decryption</h3><p>Receiver reverses the transformation</p></div></div>
+                        <div class="workflow-example"><span>EXAMPLE</span><strong id="workflowDecryptionExample">KHOOR <i>→</i> HELLO</strong></div>
+                    </div>
+                    <div class="workflow-track" aria-label="Decryption workflow">
+                        <button class="workflow-step" type="button" data-flow="decryption" data-step="0" aria-pressed="false"><span class="workflow-step-number">01</span><strong>Ciphertext</strong><small>Received message</small></button>
+                        <span class="workflow-connector" aria-hidden="true"></span>
+                        <button class="workflow-step" type="button" data-flow="decryption" data-step="1" aria-pressed="false"><span class="workflow-step-number">02</span><strong>Correct key</strong><small>Use the matching key</small></button>
+                        <span class="workflow-connector" aria-hidden="true"></span>
+                        <button class="workflow-step" type="button" data-flow="decryption" data-step="2" aria-pressed="false"><span class="workflow-step-number">03</span><strong>Inverse algorithm</strong><small>Reverse the cipher rule</small></button>
+                        <span class="workflow-connector" aria-hidden="true"></span>
+                        <button class="workflow-step" type="button" data-flow="decryption" data-step="3" aria-pressed="false"><span class="workflow-step-number">04</span><strong>Original plaintext</strong><small>Readable message restored</small></button>
+                    </div>
+                </article>
+            </div>
+
+            <div class="workflow-explanation" aria-live="polite" aria-atomic="true">
+                <div class="workflow-explanation-index" id="workflowDetailIndex">01 / 04</div>
+                <div class="workflow-explanation-copy"><span id="workflowDetailFlow">ENCRYPTION · STEP 01</span><h3 id="workflowDetailTitle">Start with plaintext.</h3><p id="workflowDetailText">The sender begins with a readable message. In this example, the plaintext is HELLO.</p></div>
+                <a id="workflowLabLink" class="text-link" href="#studio">Try it in the Encryption Studio <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="workflow-security-note"><span aria-hidden="true">i</span> These examples explain classical ciphers for learning. Keep real secret keys separate from ciphertext, and never rely on these ciphers for confidential communication.</p>
+        </div>
+    </section>
+    </section>
+
+    <section class="page-view" id="about" data-page-view aria-labelledby="about-title" hidden>
+    <section class="about-section section-space" aria-labelledby="about-title">
+        <div class="page-width about-hero">
+            <div class="about-intro">
+                <p class="eyebrow"><span class="about-info-mark" aria-hidden="true">i</span> ABOUT SECURETEXT</p>
+                <h2 id="about-title">About <span>SecureText</span></h2>
+                <p class="about-lede">SecureText is an interactive introduction to classical cryptography. We make foundational encryption ideas clear, approachable, and useful to explore.</p>
+                <nav class="about-shortcuts" aria-label="Explore SecureText">
+                    <a href="#algorithms"><span aria-hidden="true">◇</span> Learn Cryptography</a>
+                    <a href="#studio"><span aria-hidden="true">✓</span> Explore Algorithms</a>
+                    <a href="#how-it-works"><span aria-hidden="true">&lt;/&gt;</span> Hands-On Practice</a>
+                </nav>
+            </div>
+            <div class="about-art" aria-hidden="true">
+                <div class="about-world-dots"></div>
+                <span class="about-orbit about-orbit-one"></span>
+                <span class="about-orbit about-orbit-two"></span>
+                <svg class="about-shield" viewBox="0 0 280 300" fill="none">
+                    <defs>
+                        <linearGradient id="aboutShield" x1="42" y1="24" x2="230" y2="276" gradientUnits="userSpaceOnUse"><stop stop-color="#16D7EE"/><stop offset=".55" stop-color="#1689F5"/><stop offset="1" stop-color="#22DCA0"/></linearGradient>
+                        <linearGradient id="aboutLock" x1="89" y1="125" x2="194" y2="226" gradientUnits="userSpaceOnUse"><stop stop-color="#12C7E4"/><stop offset="1" stop-color="#07629F"/></linearGradient>
+                    </defs>
+                    <path d="M140 18 244 59v78c0 69-42 117-104 151-62-34-104-82-104-151V59l104-41Z" fill="#062541" stroke="url(#aboutShield)" stroke-width="6"/>
+                    <path d="M140 39 222 72v64c0 53-32 91-82 120-50-29-82-67-82-120V72l82-33Z" stroke="#64E9F2" stroke-opacity=".36" stroke-width="2"/>
+                    <path d="M111 132v-18a29 29 0 0 1 58 0v18" stroke="#54E7F5" stroke-width="9" stroke-linecap="round"/>
+                    <rect x="91" y="126" width="98" height="91" rx="17" fill="url(#aboutLock)" stroke="#75F2F4" stroke-width="3"/>
+                    <circle cx="140" cy="163" r="11" fill="#04213A" stroke="#B6FFFF" stroke-width="3"/>
+                    <path d="m136 172 4 15 4-15" stroke="#B6FFFF" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <div class="about-laptop"><span class="about-laptop-screen"><b>⌑</b></span><span class="about-laptop-base"></span><small>SECURETEXT LAB</small></div>
+                <span class="about-code-token">01 · 10</span>
+            </div>
+        </div>
+        <div class="page-width about-pillar-grid">
+            <article class="about-pillar about-pillar-mission">
+                <span class="about-pillar-icon" aria-hidden="true">◎</span>
+                <div><h3>Our Mission</h3><p>To provide an engaging educational platform for understanding cryptography and information security.</p></div>
+            </article>
+            <article class="about-pillar about-pillar-objectives">
+                <span class="about-pillar-icon" aria-hidden="true">✦</span>
+                <div><h3>Our Objectives</h3><ul><li>Teach classical encryption techniques</li><li>Build hands-on skills</li><li>Promote cybersecurity awareness</li></ul></div>
+            </article>
+            <article class="about-pillar about-pillar-impact">
+                <span class="about-pillar-icon" aria-hidden="true">⛨</span>
+                <div><h3>Why It Matters</h3><p>Cryptography helps protect messages, data, and privacy in the digital world.</p></div>
+                <span class="about-network-art" aria-hidden="true"></span>
+            </article>
+        </div>
+        <div class="page-width about-details-grid">
+            <article class="about-project">
+                <p class="about-section-kicker"><span aria-hidden="true">⌑</span> PROJECT OVERVIEW</p>
+                <h3>A University Computer Security Project</h3>
+                <p>SecureText brings cryptography theory together with practical browser-based tools, making core security ideas easier to test and understand.</p>
+                <a class="about-documentation-link" href="#documentation"><span aria-hidden="true">▤</span> Explore Documentation <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="about-tech-panel">
+                <h3><span aria-hidden="true">⚙</span> Technologies Used</h3>
+                <div class="about-tech-grid">
+                    <div><strong class="tech-html">5</strong><span>HTML</span></div>
+                    <div><strong class="tech-css">3</strong><span>CSS</span></div>
+                    <div><strong class="tech-js">JS</strong><span>JavaScript</span></div>
+                    <div><strong class="tech-webcrypto">◎</strong><span>Web Crypto API</span></div>
+                </div>
+            </article>
+            <article class="about-promise">
+                <span class="about-promise-icon" aria-hidden="true">✓</span>
+                <div><h3>Our Promise</h3><strong>Simple. Educational. Secure.</strong><p>Explore cryptography with clarity, confidence, and curiosity.</p></div>
+            </article>
+        </div>
+    </section>
+    </section>
+
+    <section class="page-view" id="documentation" data-page-view aria-labelledby="docs-title" hidden>
+    <section class="docs-section section-space" aria-labelledby="docs-title">
+        <header class="docs-hero">
+            <div class="page-width docs-hero-inner">
+                <div class="docs-hero-copy">
+                    <p class="docs-hero-badge"><span aria-hidden="true">▤</span> Documentation Guide</p>
+                    <h2 id="docs-title">Cryptography, <span>made clear.</span></h2>
+                    <p>A practical guide to messages, keys, classical ciphers, and the limits of what they can protect.</p>
+                    <div class="docs-hero-actions">
+                        <a class="button button-primary" href="#doc-intro"><span aria-hidden="true">▤</span> Explore Guide <span aria-hidden="true">→</span></a>
+                        <a class="button button-quiet" href="#doc-encryption"><span class="play-icon" aria-hidden="true">▶</span> Encryption Basics</a>
+                    </div>
+                </div>
+                <div class="docs-hero-art" aria-hidden="true">
+                    <div class="docs-art-world"></div>
+                    <span class="docs-art-orbit docs-art-orbit-one"></span>
+                    <span class="docs-art-orbit docs-art-orbit-two"></span>
+                    <span class="docs-floating-icon docs-paper-icon">▤</span>
+                    <span class="docs-floating-icon docs-lock-icon">⌑</span>
+                    <span class="docs-binary-token">010101<br>010010</span>
+                    <div class="docs-laptop"><div class="docs-laptop-screen"><svg viewBox="0 0 100 120" fill="none"><defs><linearGradient id="docsShield" x1="12" y1="5" x2="88" y2="106" gradientUnits="userSpaceOnUse"><stop stop-color="#27D5FF"/><stop offset="1" stop-color="#25E0AE"/></linearGradient></defs><path d="M50 5 88 20v29c0 25-15 44-38 57C27 93 12 74 12 49V20L50 5Z" stroke="url(#docsShield)" stroke-width="5"/><path d="M38 52v-8a12 12 0 0 1 24 0v8" stroke="#8CF4FF" stroke-width="4" stroke-linecap="round"/><rect x="32" y="50" width="36" height="34" rx="7" fill="#087FB8" stroke="#8CF4FF" stroke-width="3"/><circle cx="50" cy="64" r="4" fill="#062541"/><path d="m49 68 1 7 1-7" stroke="#B6FFFF" stroke-width="2" stroke-linecap="round"/></svg></div><div class="docs-laptop-base"></div></div>
+                </div>
+            </div>
+        </header>
+        <div class="page-width docs-workspace">
+            <nav class="docs-breadcrumb" aria-label="Documentation breadcrumb">
+                <a href="#home" aria-label="Home">⌂</a><span aria-hidden="true">›</span><a href="#documentation">Documentation</a><span aria-hidden="true">›</span><span aria-current="page">Introduction</span>
+            </nav>
+
+            <div class="docs-layout">
+                <aside class="docs-sidebar" aria-label="Documentation navigation">
+                    <div class="docs-sidebar-heading"><span class="docs-book-icon" aria-hidden="true">▤</span><strong>Documentation</strong></div>
+                    <div class="docs-search-wrap">
+                        <label class="visually-hidden" for="docsSearch">Search documentation</label>
+                        <input id="docsSearch" type="search" placeholder="Search topics..." autocomplete="off">
+                    </div>
+                    <p id="docsSearchStatus" class="docs-search-status" role="status" aria-live="polite">9 topics</p>
+                    <nav class="docs-nav" aria-label="Manual topics">
+                        <a href="#doc-intro" data-doc-link="doc-intro">Introduction</a>
+                        <a href="#doc-encryption" data-doc-link="doc-encryption">Encryption &amp; decryption</a>
+                        <a href="#doc-messages" data-doc-link="doc-messages">Plaintext &amp; ciphertext</a>
+                        <a href="#doc-keys" data-doc-link="doc-keys">Cryptographic keys</a>
+                        <a href="#doc-caesar" data-doc-link="doc-caesar">Caesar Cipher</a>
+                        <a href="#doc-substitution" data-doc-link="doc-substitution">Monoalphabetic substitution</a>
+                        <a href="#doc-limitations" data-doc-link="doc-limitations">Security limitations</a>
+                        <a href="#doc-faq" data-doc-link="doc-faq">Frequently asked questions</a>
+                        <a href="#doc-glossary" data-doc-link="doc-glossary">Glossary</a>
+                    </nav>
+                    <div class="docs-sidebar-note"><span aria-hidden="true">i</span><p>SecureText’s ciphers are learning tools, not protection for real secrets.</p></div>
+                </aside>
+
+                <div class="docs-content" id="docsContent">
+                    <p id="docsNoResults" class="docs-no-results" hidden>No topics match that search. Try another term or clear your search.</p>
+
+                    <article id="doc-intro" class="doc-section" data-doc-section>
+                        <span class="doc-kicker">01 / THE BASICS</span><h3>Introduction to cryptography</h3>
+                        <p>Cryptography studies ways to transform information so it can be understood or verified only under defined rules. It helps explain how secure systems protect data, but real-world security depends on modern, carefully reviewed algorithms and protocols—not obscurity.</p>
+                        <p>SecureText focuses on two <strong>classical substitution ciphers</strong>. They make foundational ideas visible: messages, keys, reversible transformations, and the patterns that can make a cipher vulnerable.</p>
+                        <div class="doc-callout"><span aria-hidden="true">↗</span><p><strong>Learn by experimenting.</strong> Try a short example in the <a href="#studio">Encryption Studio</a>, then inspect how each cipher maps letters in its <a href="#caesar-learning">Caesar lab</a> or <a href="#mono-learning">substitution lab</a>.</p></div>
+                    </article>
+
+                    <article id="doc-encryption" class="doc-section" data-doc-section>
+                        <span class="doc-kicker">02 / THE PROCESS</span><h3>Encryption versus decryption</h3>
+                        <p><strong>Encryption</strong> applies an algorithm and a key to transform plaintext into ciphertext. <strong>Decryption</strong> applies the corresponding inverse operation with the appropriate key to recover the original message.</p>
+                        <div class="doc-flow"><span>Plaintext</span><i>+</i><span>Algorithm &amp; key</span><i>→</i><strong>Ciphertext</strong></div>
+                        <p>For decryption, the direction reverses: ciphertext and the correct key pass through the inverse algorithm to produce plaintext again. These examples use symmetric keys: the same shared key, or its matching inverse, is required on both sides.</p>
+                    </article>
+
+                    <article id="doc-messages" class="doc-section" data-doc-section>
+                        <span class="doc-kicker">03 / MESSAGE FORMATS</span><h3>Plaintext versus ciphertext</h3>
+                        <div class="doc-term-grid">
+                            <div><span class="doc-term-tag">BEFORE</span><h4>Plaintext</h4><p>The readable input message before encryption, such as <code>HELLO</code>.</p></div>
+                            <div><span class="doc-term-tag">AFTER</span><h4>Ciphertext</h4><p>The transformed output, such as <code>KHOOR</code> after a Caesar shift of 3.</p></div>
+                        </div>
+                        <p>Classical ciphers change letters, not the underlying meaning. SecureText preserves spaces, numbers, punctuation, and letter case to make the transformation easier to inspect.</p>
+                    </article>
+
+                    <article id="doc-keys" class="doc-section" data-doc-section>
+                        <span class="doc-kicker">04 / THE SECRET</span><h3>Understanding cryptographic keys</h3>
+                        <p>A <strong>key</strong> is the value that selects how an algorithm transforms a message. The algorithm describes the procedure; the key selects one particular transformation.</p>
+                        <ul class="doc-bullet-list"><li>The Caesar Cipher uses a numeric shift from 0 to 25.</li><li>Monoalphabetic substitution uses a 26-letter permutation, with each letter appearing exactly once.</li><li>In real systems, keys must be generated, exchanged, stored, and protected using secure practices.</li></ul>
+                    </article>
+
+                    <article id="doc-caesar" class="doc-section" data-doc-section>
+                        <span class="doc-kicker">05 / CLASSICAL CIPHER</span><h3>Caesar Cipher</h3>
+                        <p>The Caesar Cipher shifts every letter forward by the same number of alphabet positions. The shift wraps from Z back to A.</p>
+                        <div class="doc-example"><div class="doc-example-heading"><span>WORKED EXAMPLE</span><a href="#caesar-learning">Open interactive lab ↗</a></div><code>Plaintext:  HELLO<br>Key:        3<br>Ciphertext: KHOOR</code><p>H→K, E→H, L→O, L→O, O→R. To decrypt, shift each letter backward by 3.</p></div>
+                        <p>It demonstrates modular arithmetic and wraparound clearly. Its 26 possible shifts are easy to try exhaustively, so it offers no meaningful brute-force resistance.</p>
+                    </article>
+
+                    <article id="doc-substitution" class="doc-section" data-doc-section>
+                        <span class="doc-kicker">06 / CLASSICAL CIPHER</span><h3>Monoalphabetic Substitution</h3>
+                        <p>This cipher replaces each plaintext letter with a fixed, unique letter from a shuffled alphabet. The same plaintext letter always maps to the same ciphertext letter.</p>
+                        <div class="doc-example"><div class="doc-example-heading"><span>WORKED EXAMPLE</span><a href="#mono-learning">Open interactive lab ↗</a></div><code>Plain alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>Key alphabet:   QWERTYUIOPASDFGHJKLZXCVBNM<br>Plaintext:      HELLO<br>Ciphertext:     ITSSG</code><p>Encryption looks up each letter in the key at the same position. Decryption reverses the lookup using the inverse mapping.</p></div>
+                        <p>Although its keyspace is enormous (26!), the fixed letter mapping preserves frequency patterns. That makes frequency analysis far more practical than testing every key.</p>
+                    </article>
+
+                    <article id="doc-limitations" class="doc-section doc-security-section" data-doc-section>
+                        <span class="doc-kicker">07 / IMPORTANT</span><h3>Security limitations</h3>
+                        <div class="doc-warning"><span aria-hidden="true">!</span><p><strong>Classical ciphers are educational. Do not use them to protect real confidential information.</strong></p></div>
+                        <ul class="doc-bullet-list"><li>The Caesar Cipher has only 26 shifts, which can be enumerated quickly.</li><li>Monoalphabetic substitution preserves letter frequencies and repeated patterns, enabling statistical attacks.</li><li>Neither cipher provides modern security properties such as robust resistance to known-plaintext or chosen-plaintext attacks.</li><li>SecureText’s local history stores operation metadata only; this does not make the classical encryption algorithms suitable for sensitive data.</li></ul>
+                        <p>For real confidentiality, use established, maintained cryptographic software and protocols. Do not design your own encryption scheme.</p>
+                    </article>
+
+                    <article id="doc-faq" class="doc-section" data-doc-section>
+                        <span class="doc-kicker">08 / QUICK ANSWERS</span><h3>Frequently asked questions</h3>
+                        <div class="docs-faq">
+                            <details><summary>Are these ciphers secure enough for private messages?</summary><p>No. They are historical teaching examples and are not suitable for protecting confidential information.</p></details>
+                            <details><summary>Why does the same letter always encrypt the same way?</summary><p>Both algorithms use a fixed substitution for each letter. This makes them easy to demonstrate, but it also preserves patterns that can be analyzed.</p></details>
+                            <details><summary>What happens if I lose the key?</summary><p>Decryption requires the correct key. A wrong key generally produces different text, and recovering the intended message may be difficult or impossible.</p></details>
+                            <details><summary>Does SecureText save my messages or keys in activity history?</summary><p>No. Local activity history contains only operation type, algorithm, date and time, and status. Message contents and keys are not recorded.</p></details>
+                            <details><summary>Is a larger keyspace always more secure?</summary><p>No. A large keyspace can make exhaustive search impractical, but structural weaknesses—such as preserved letter frequencies—may allow more efficient attacks.</p></details>
+                        </div>
+                    </article>
+
+                    <article id="doc-glossary" class="doc-section" data-doc-section>
+                        <span class="doc-kicker">09 / REFERENCE</span><h3>Glossary</h3>
+                        <dl class="docs-glossary">
+                            <div><dt>Algorithm</dt><dd>A defined sequence of steps used to transform or process information.</dd></div>
+                            <div><dt>Brute-force attack</dt><dd>An approach that tries possible keys until one produces a plausible result.</dd></div>
+                            <div><dt>Ciphertext</dt><dd>The transformed output produced by encryption.</dd></div>
+                            <div><dt>Decryption</dt><dd>The inverse process that recovers plaintext from ciphertext using the appropriate key.</dd></div>
+                            <div><dt>Frequency analysis</dt><dd>A statistical technique that uses character and pattern frequencies to analyze ciphertext.</dd></div>
+                            <div><dt>Key</dt><dd>A value or set of values that selects a transformation within a cryptographic algorithm.</dd></div>
+                            <div><dt>Keyspace</dt><dd>The complete set of possible keys for a cipher.</dd></div>
+                            <div><dt>Plaintext</dt><dd>The readable information supplied as input to encryption.</dd></div>
+                            <div><dt>Substitution cipher</dt><dd>A cipher that replaces symbols according to a mapping rule.</dd></div>
+                        </dl>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="page-width footer-shell">
+        <div class="footer-main">
+            <div class="footer-brand-block">
+                <a class="brand" href="#home" aria-label="SecureText home">
+                    <span class="brand-mark" aria-hidden="true"><img src="assets/images/securetext-header-footer-logo.png" alt=""></span>
+                    <span class="brand-word">secure<span>text</span></span>
+                </a>
+                <p>Browser-based cryptography labs for clear, hands-on learning.</p>
+                <span class="footer-local-status"><i aria-hidden="true"></i> LOCAL PROCESSING · FILES STAY ON THIS DEVICE</span>
+            </div>
+            <div class="footer-link-group">
+                <h2>Explore SecureText</h2>
+                <nav aria-label="Footer navigation">
+                    <a href="#home">Home</a>
+                    <a href="#studio">Encryption Studio</a>
+                    <a href="#algorithms">Algorithms</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#about">About</a>
+                    <a href="#documentation">Documentation</a>
+                </nav>
+            </div>
+            <div class="footer-security">
+                <span class="footer-security-kicker">KEY MANAGEMENT</span>
+                <p>Use a strong, unique password and keep it separate from encrypted files.</p>
+                <a href="#aes-learning">Explore AES-GCM <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 SecureText · Built for learning.</span>
+            <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+    </div>
+</footer>
+
+
+<dialog id="accountDialog" class="account-dialog" aria-labelledby="accountDialogTitle">
+    <div class="account-dialog-shell">
+        <div class="account-dialog-header">
+            <div>
+                <p class="eyebrow">SECURETEXT ACCOUNT</p>
+                <h2 id="accountDialogTitle">Your secure workspace</h2>
+                <p class="account-dialog-subtitle">Sign in to sync your activity metadata across your devices.</p>
+            </div>
+            <button id="closeAccountDialog" class="account-close" type="button" aria-label="Close account dialog">×</button>
+        </div>
+
+        <section id="signedOutPanel">
+            <div id="authModeSwitch" class="auth-mode-switch" role="group" aria-label="Authentication mode">
+                <button type="button" id="showSignIn" class="is-active" aria-pressed="true">Sign in</button>
+                <button type="button" id="showRegister" aria-pressed="false">Create account</button>
+            </div>
+            <form id="emailAuthForm" class="account-form" novalidate>
+                <p id="authFeedback" class="auth-feedback" role="alert" aria-live="polite"></p>
+                <label for="authName" id="authNameLabel" hidden>Full name</label>
+                <input id="authName" name="name" type="text" autocomplete="name" placeholder="Your name" aria-describedby="authNameHint" hidden>
+                <small id="authNameHint" class="auth-field-hint" hidden></small>
+                <label for="authEmail">Email address</label>
+                <input id="authEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="authEmailHint" required>
+                <small id="authEmailHint" class="auth-field-hint" aria-live="polite"></small>
+                <label id="authPasswordLabel" for="authPassword">Password</label>
+                <div id="authPasswordControl" class="password-control">
+                    <input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" aria-describedby="authPasswordHint" required>
+                    <button id="toggleAuthPassword" class="password-visibility" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+                </div>
+                <small id="authPasswordHint" class="auth-field-hint" aria-live="polite"></small>
+                <label id="authConfirmPasswordLabel" for="authConfirmPassword" hidden>Confirm password</label>
+                <input id="authConfirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password" aria-describedby="authConfirmPasswordHint" hidden>
+                <small id="authConfirmPasswordHint" class="auth-field-hint" aria-live="polite" hidden></small>
+                <div id="passwordStrength" class="password-strength" data-level="weak" hidden>
+                    <div id="passwordStrengthMeter" class="password-strength-meter" role="meter" aria-label="Password strength" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span id="passwordStrengthFill"></span></div>
+                    <small><span id="passwordStrengthLabel">Use at least 8 characters</span><span id="passwordLengthCount">0 / 8</span></small>
+                </div>
+                <button id="emailAuthSubmit" class="button button-primary account-submit" type="submit">Sign in with email</button>
+            </form>
+            <button id="googleAuthButton" class="button button-quiet google-auth-button" type="button"><span aria-hidden="true">G</span><span id="googleAuthLabel">Continue with Google</span></button>
+            <button id="resetPasswordButton" class="account-text-button" type="button">Forgot password?</button>
+            <button id="returnToSignInButton" class="account-text-button" type="button" hidden>Back to sign in</button>
+            <p class="account-privacy-note">Only account details and operation metadata are stored in Firebase. Messages, ciphertext and encryption keys stay on your device.</p>
+        </section>
+
+        <section id="signedInPanel" hidden>
+            <div class="account-profile">
+                <span class="account-avatar" id="accountAvatar">S</span>
+                <div><strong id="accountDisplayName">SecureText user</strong><span id="accountEmail"></span></div>
+            </div>
+            <div class="cloud-status-card">
+                <div><span class="cloud-status-dot" id="cloudStatusDot"></span><strong id="cloudStatusLabel">Checking cloud database…</strong></div>
+                <p id="cloudStatusDescription">Checking Firebase connection and your account data.</p>
+                <div class="cloud-metrics"><span>Cloud activity records</span><strong id="cloudActivityCount">—</strong></div>
+            </div>
+            <p id="signedInFeedback" class="auth-feedback" role="status" aria-live="polite"></p>
+            <a id="openDashboardButton" class="button button-primary account-submit" href="dashboard.html">Open dashboard</a>
+            <button id="signOutButton" class="button button-quiet account-submit" type="button">Sign out</button>
+        </section>
+        <p class="account-dialog-footnote">SecureText learning platform · Firebase Authentication + Cloud Firestore</p>
+    </div>
+</dialog>
+
+<dialog id="saveRecordDialog" class="account-dialog save-record-dialog" aria-labelledby="saveRecordTitleHeading">
+    <div class="account-dialog-shell">
+        <div class="account-dialog-header">
+            <div>
+                <p class="eyebrow">LOCAL ENCRYPTED RECORD</p>
+                <h2 id="saveRecordTitleHeading">Save ciphertext</h2>
+                <p class="account-dialog-subtitle">This record stays in this browser. Your plaintext and key are never saved.</p>
+            </div>
+            <button id="closeSaveRecordDialog" class="account-close" type="button" aria-label="Close save record dialog">×</button>
+        </div>
+        <form id="saveRecordForm" class="account-form">
+            <label for="saveRecordTitle">Record label</label>
+            <input id="saveRecordTitle" name="title" type="text" maxlength="80" autocomplete="off" placeholder="Example: Project notes" required>
+            <p class="save-record-warning">Classical ciphers are for learning, not sensitive data. The cipher algorithm is recorded, but its key is not.</p>
+            <p id="saveRecordFeedback" class="auth-feedback" role="status" aria-live="polite"></p>
+            <button id="confirmSaveRecord" class="button button-primary account-submit" type="submit">Save encrypted record</button>
+            <button id="cancelSaveRecord" class="button button-quiet account-submit" type="button">Cancel</button>
+        </form>
+    </div>
+</dialog>
+
+<dialog id="saveRecordDialog" class="account-dialog save-record-dialog" aria-labelledby="saveRecordTitleHeading">
+    <div class="account-dialog-shell">
+        <div class="account-dialog-header">
+            <div>
+                <p class="eyebrow">LOCAL ENCRYPTED RECORD</p>
+                <h2 id="saveRecordTitleHeading">Save ciphertext</h2>
+                <p class="account-dialog-subtitle">This record stays in this browser. Your plaintext and key are never saved.</p>
+            </div>
+            <button id="closeSaveRecordDialog" class="account-close" type="button" aria-label="Close save record dialog">×</button>
+        </div>
+        <form id="saveRecordForm" class="account-form">
+            <label for="saveRecordTitle">Record label</label>
+            <input id="saveRecordTitle" name="title" type="text" maxlength="80" autocomplete="off" placeholder="Example: Project notes" required>
+            <p class="save-record-warning">Classical ciphers are for learning, not sensitive data. The cipher algorithm is recorded, but its key is not.</p>
+            <p id="saveRecordFeedback" class="auth-feedback" role="status" aria-live="polite"></p>
+            <button id="confirmSaveRecord" class="button button-primary account-submit" type="submit">Save encrypted record</button>
+            <button id="cancelSaveRecord" class="button button-quiet account-submit" type="button">Cancel</button>
+        </form>
+    </div>
+</dialog>
+
+<div id="message" class="toast" role="status" aria-live="polite" aria-atomic="true" aria-hidden="true"></div>
+
+<script src="assets/js/app/site.js"></script>
+<script type="module" src="assets/js/firebase/firebase-cloud.js"></script>
+</body>
+</html>

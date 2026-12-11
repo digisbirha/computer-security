@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071B2D">
+    <title>SecureText Dashboard</title>
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <button class="brand" type="button" data-view-target="overview" aria-label="SecureText dashboard overview">
+            <span class="brand-mark">ST</span>
+            <span><strong>SecureText</strong><small>Computer Security</small></span>
+        </button>
+
+        <nav class="side-nav" aria-label="Dashboard navigation">
+            <button class="nav-item active" type="button" data-view="overview"><span>⌂</span> Dashboard</button>
+            <button class="nav-item" type="button" data-view="tools"><span>⌑</span> Encryption Tools</button>
+            <button class="nav-item" type="button" data-view="files"><span>▤</span> My Files</button>
+            <button class="nav-item" type="button" data-view="activity"><span>▥</span> My Activities</button>
+            <button class="nav-item" type="button" data-view="notifications"><span>♢</span> Notifications <b id="notificationsNavCount" class="nav-notification-count" hidden>0</b></button>
+            <button class="nav-item" type="button" data-view="records"><span>▤</span> Saved Records</button>
+            <button class="nav-item" type="button" data-view="tips"><span>◇</span> Security Tips</button>
+            <button class="nav-item" type="button" data-view="help"><span>◉</span> Help &amp; Support</button>
+            <button class="nav-item" type="button" data-view="profile"><span>⚙</span> Profile Settings</button>
+            <button class="nav-item" type="button" data-view="about"><span>ⓘ</span> About</button>
+        </nav>
+
+        <div class="sidebar-status">
+            <span class="shield-mini">✓</span>
+            <strong>Your data is secure</strong>
+            <small id="databaseStatus">Checking Firebase…</small>
+        </div>
+    </aside>
+
+    <main class="dashboard-shell">
+        <header class="topbar">
+            <label class="search-box">
+                <span>⌕</span>
+                <input id="dashboardSearch" type="search" placeholder="Search tools, features…" aria-label="Search dashboard">
+            </label>
+            <div class="topbar-actions">
+                <span class="online-badge"><i></i><span id="connectionState">Signed in</span></span>
+                <button id="activityNotifications" class="icon-button" type="button" title="View notifications" aria-label="View notifications">♢<b id="notificationCount" hidden>0</b></button>
+                <div class="profile-menu-wrap">
+                    <button id="profileButton" class="profile-button" type="button" aria-label="Open account menu" aria-expanded="false" aria-controls="profileMenu">
+                        <span id="profileAvatar">S</span>
+                        <span><strong id="profileName">SecureText User</strong><small id="profileEmail">Loading…</small></span>
+                        <i aria-hidden="true">⌄</i>
+                    </button>
+                    <section id="profileMenu" class="profile-menu" aria-labelledby="profileButton" hidden>
+                        <div class="profile-menu-account">
+                            <span id="profileMenuAvatar" class="profile-menu-avatar" aria-hidden="true">S</span>
+                            <span class="profile-menu-identity"><strong id="profileMenuName">SecureText User</strong><small id="profileMenuEmail">Loading…</small><span><i></i> Signed in</span></span>
+                        </div>
+                        <div class="profile-menu-divider"></div>
+                        <button class="profile-menu-item" type="button" data-profile-menu-view="profile"><span class="profile-menu-icon" aria-hidden="true">♙</span><span><strong>My Profile</strong><small>Account information</small></span><i aria-hidden="true">›</i></button>
+                        <button class="profile-menu-item" type="button" data-profile-menu-view="notifications"><span class="profile-menu-icon notification-menu-icon" aria-hidden="true">♢</span><span><strong>Notifications</strong><small>Account events and updates</small></span><b id="profileMenuNotificationCount" class="profile-menu-count" hidden>0</b></button>
+                        <button class="profile-menu-item" type="button" data-profile-menu-view="settings"><span class="profile-menu-icon settings-menu-icon" aria-hidden="true">⚙</span><span><strong>Settings</strong><small>Security and preferences</small></span><i aria-hidden="true">›</i></button>
+                        <button id="dashboardThemeToggle" class="profile-theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Dark mode enabled">
+                            <span class="profile-theme-icon" aria-hidden="true">◐</span>
+                            <span class="profile-theme-copy"><strong>Dark mode</strong><small id="dashboardThemeState">Enabled</small></span>
+                            <span class="profile-theme-switch" aria-hidden="true"></span>
+                        </button>
+                        <div class="profile-menu-divider"></div>
+                        <button id="profileMenuSignOut" class="profile-menu-signout" type="button"><span aria-hidden="true">↗</span><span data-signout-label>Sign out</span></button>
+                    </section>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <p id="dashboardFeedback" class="dashboard-feedback" role="status" aria-live="polite" hidden></p>
+            <section id="overviewView" class="dashboard-view">
+                <div class="welcome-banner">
+                    <div>
+                        <p>👋 <strong id="welcomeName">Welcome back</strong></p>
+                        <span>Secure your information with advanced encryption tools.</span>
+                        <small><i id="verificationIcon">✓</i> <span id="verificationState">Checking account</span> <b></b> <span id="lastLogin">Last login: Checking…</span></small>
+                    </div>
+                    <div class="banner-visual" aria-hidden="true">
+                        <span class="banner-lock">▣</span>
+                    </div>
+                    <em>Stay Secure,<br><strong>Stay Ahead</strong></em>
+                </div>
+
+                <section class="metric-grid" aria-label="Security metrics">
+                    <article class="metric-card blue"><span class="metric-icon">▣</span><div><strong id="encryptCount">—</strong><small>Total Encryptions</small><em id="encryptionTrend">Calculating trend…</em></div></article>
+                    <article class="metric-card green"><span class="metric-icon">▱</span><div><strong id="decryptCount">—</strong><small>Total Decryptions</small><em id="decryptionTrend">Calculating trend…</em></div></article>
+                    <article class="metric-card violet"><span class="metric-icon">▤</span><div><strong id="savedCount">—</strong><small>Saved Records</small><em>On this device</em></div></article>
+                    <article class="metric-card amber"><span class="metric-icon">✓</span><div><strong id="accountSecurityValue">Checking</strong><small>Account Status</small><em id="accountSecurityNote">Firebase session</em></div></article>
+                </section>
+
+                <section class="overview-grid">
+                    <article class="panel activity-chart">
+                        <header><h2><span>▥</span> Encryption Activity Overview</h2><label class="chart-range-label"><span class="visually-hidden">Activity time range</span><select id="activityRange"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label></header>
+                        <div id="activityChart" class="chart" role="img" aria-label="Encryption and decryption activity chart">
+                            <svg id="activityChartSvg" class="chart-svg" viewBox="0 0 700 150" preserveAspectRatio="none" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="encryptionArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#28c8ff" stop-opacity=".28"></stop><stop offset="1" stop-color="#28c8ff" stop-opacity="0"></stop></linearGradient>
+                                    <linearGradient id="decryptionArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a24df4" stop-opacity=".2"></stop><stop offset="1" stop-color="#a24df4" stop-opacity="0"></stop></linearGradient>
+                                </defs>
+                                <g class="chart-gridlines"><line x1="38" y1="20" x2="690" y2="20"></line><line x1="38" y1="50" x2="690" y2="50"></line><line x1="38" y1="80" x2="690" y2="80"></line><line x1="38" y1="110" x2="690" y2="110"></line></g>
+                                <g id="activityChartSeries"></g>
+                                <g id="activityChartAxis"></g>
+                            </svg>
+                            <p id="activityChartEmpty" class="chart-empty" hidden>No activity in this time range.</p>
+                        </div>
+                        <div class="chart-legend"><span><i class="blue-dot"></i> Encryptions</span><span><i class="cyan-dot"></i> Decryptions</span></div>
+                    </article>
+
+                    <article class="panel quick-tools">
+                        <header><h2><span>ϟ</span> Quick Tools</h2></header>
+                        <div class="tool-grid">
+                            <button type="button" data-open-tool="encrypt" data-tool-cipher="caesar"><span class="tool-icon blue-tool">▣</span><div><strong>Encrypt Text</strong><small>Protect your message</small></div><b>›</b></button>
+                            <button type="button" data-open-tool="decrypt" data-tool-cipher="caesar"><span class="tool-icon green-tool">▱</span><div><strong>Decrypt Text</strong><small>Read encrypted data</small></div><b>›</b></button>
+                            <button type="button" data-open-tool="encrypt" data-tool-cipher="caesar"><span class="tool-icon amber-tool">A</span><div><strong>Caesar Cipher</strong><small>Shift cipher tool</small></div><b>›</b></button>
+                            <button type="button" data-open-tool="encrypt" data-tool-cipher="mono"><span class="tool-icon pink-tool">⇄</span><div><strong>Substitution Cipher</strong><small>Encrypt with mapping</small></div><b>›</b></button>
+                        </div>
+                    </article>
+
+                    <article class="panel recent-panel">
+                        <header><h2><span>◷</span> Recent Activity</h2><button id="viewAllActivity" type="button">View All →</button></header>
+                        <div id="recentActivity" class="activity-list">
+                            <p class="empty-state">Loading your activity…</p>
+                        </div>
+                    </article>
+
+                    <article class="panel security-panel">
+                        <header><h2><span>▱</span> Account Security</h2><button id="securityStatusTag" type="button">Checking</button></header>
+                        <div class="security-content">
+                            <div id="accountStatusMark" class="score-ring"><span id="accountStatusIcon">…</span></div>
+                            <div><strong id="accountStatusTitle">Checking account</strong><p id="accountStatusDescription">Verifying your sign-in status.</p><button id="manageProfile" type="button">Manage Profile →</button></div>
+                        </div>
+                    </article>
+                    <article class="panel overview-quote-panel" aria-label="SecureText principle">
+                        <span class="overview-quote-mark" aria-hidden="true">“</span>
+                        <p>Stay secure,<br><strong>stay ahead.</strong></p>
+                        <small>Learn the cipher. Understand its limits.</small>
+                        <span class="overview-quote-shield" aria-hidden="true">✓</span>
+                    </article>
+                </section>
+            </section>
+
+            <section id="toolsView" class="dashboard-view" hidden>
+                <section class="tool-banner">
+                    <div class="tool-banner-copy">
+                        <p>SECURETEXT · ENCRYPTION WORKSPACE</p>
+                        <h1>Encryption &amp; <span>Decryption Tools</span></h1>
+                        <div>Learn classical ciphers or protect messages with authenticated AES-256-GCM.</div>
+                        <small><i>✓</i> Processed in your browser <i>✓</i> Keys are never saved</small>
+                    </div>
+                    <div class="tool-banner-art" aria-hidden="true"><span class="tool-banner-shield">⌑</span><span class="tool-banner-laptop"></span></div>
+                </section>
+
+                <div class="tools-workspace-topline"><strong>Interactive encryption studio</strong><button type="button" data-view-target="files">Open AES-GCM file tools →</button></div>
+                <section class="tool-studio" aria-label="Text encryption workspace">
+                    <header class="tool-studio-header">
+                        <div><span class="tool-studio-live" aria-hidden="true"></span><strong>SecureText encryption studio</strong></div>
+                        <span>Local session · No key storage</span>
+                    </header>
+                    <div class="tools-config-grid">
+                        <div class="tool-select-field">
+                            <label for="toolCipherSelect">Cipher type</label>
+                            <select id="toolCipherSelect">
+                                <option value="caesar">Caesar Cipher</option>
+                                <option value="mono">Monoalphabetic Substitution</option>
+                                <option value="aes">AES-256-GCM · Recommended</option>
+                            </select>
+                            <small id="toolCipherDescription">Learning cipher · English A–Z · shift 0–25</small>
+                        </div>
+                        <section class="key-config-panel" aria-labelledby="toolKeyHeading">
+                            <header><span aria-hidden="true">⚿</span><h2 id="toolKeyHeading">Dynamic key configuration</h2></header>
+                            <div id="toolCaesarKeyPanel" class="tool-key-panel">
+                                <label for="toolShift">Shift key <span>(0–25)</span></label>
+                                <div class="shift-stepper"><button id="toolShiftDown" type="button" aria-label="Decrease Caesar shift">−</button><input id="toolShift" type="number" min="0" max="25" value="3" inputmode="numeric"><button id="toolShiftUp" type="button" aria-label="Increase Caesar shift">+</button></div>
+                                <input id="toolShiftRange" class="tool-range" type="range" min="0" max="25" value="3" aria-label="Caesar shift slider"><small id="toolShiftHint">Shift value: 3 (0–25).</small>
+                            </div>
+                            <div id="toolMonoKeyPanel" class="tool-key-panel" hidden>
+                                <label for="toolSubstitutionKey">Substitution alphabet <span>26 unique letters</span></label>
+                                <input id="toolSubstitutionKey" type="text" inputmode="latin" autocomplete="off" value="QWERTYUIOPASDFGHJKLZXCVBNM" aria-describedby="toolSubstitutionHint">
+                                <div class="mono-key-actions"><small id="toolSubstitutionHint">Every A–Z letter must appear once.</small><button id="toolGenerateSubstitution" type="button">⟳ Generate key</button></div>
+                            </div>
+                            <div id="toolAesKeyPanel" class="tool-key-panel" hidden>
+                                <label for="toolAesPassword">Secret password <span>8+ characters</span></label>
+                                <input id="toolAesPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Enter a private password" aria-describedby="toolAesHint">
+                                <small id="toolAesHint">Password is used in your browser and never saved.</small>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="tool-editor-grid">
+                        <section class="tool-editor-panel" aria-labelledby="toolPlainLabel">
+                            <header><label id="toolPlainLabel" for="toolPlaintext"><span>✎</span> Plaintext</label><button id="toolLoadSample" type="button">▤ Load sample</button></header>
+                            <textarea id="toolPlaintext" maxlength="10000" dir="auto" placeholder="Enter your plain text here… (e.g. Hello, Secure World!)"></textarea>
+                            <small id="toolPlainCount">0 characters · 0 words</small>
+                        </section>
+                        <button id="toolSwap" class="tool-swap" type="button" aria-label="Swap plaintext and ciphertext">⇄<small>Swap</small></button>
+                        <section class="tool-editor-panel output-editor" aria-labelledby="toolCipherLabel">
+                            <header><label id="toolCipherLabel" for="toolCiphertext"><span>▣</span> Ciphertext</label><button id="toolCopyResult" type="button">▢ Copy</button></header>
+                            <textarea id="toolCiphertext" maxlength="20000" dir="auto" placeholder="Encrypted output or ciphertext to decrypt…"></textarea>
+                            <small id="toolCipherCount">0 characters · 0 words</small>
+                        </section>
+                    </div>
+
+                    <div class="tool-utility-row" aria-label="Additional encryption actions">
+                        <button id="toolPaste" type="button">▤ Paste</button>
+                        <button id="toolSave" type="button">▣ Save record</button>
+                        <button id="toolDownload" type="button">↓ Download TXT</button>
+                        <button id="toolReset" type="button">↺ Reset key</button>
+                    </div>
+                    <div class="tool-action-row">
+                        <button id="toolEncrypt" class="tool-action encrypt-action" type="button">▣ <span>Encrypt</span> ›</button>
+                        <button id="toolDecrypt" class="tool-action decrypt-action" type="button">▣ <span>Decrypt</span> ›</button>
+                        <button id="toolClear" class="tool-action clear-action" type="button">× <span>Clear all</span></button>
+                        <button id="toolViewHistory" class="tool-action history-action" type="button">◷ <span>View History</span></button>
+                    </div>
+                    <p id="toolStatus" class="tool-status" role="status" aria-live="polite">Choose a cipher and enter text to begin.</p>
+                </section>
+
+                <section class="tool-file-workspace" aria-labelledby="toolFileWorkspaceHeading">
+                    <header>
+                        <div>
+                            <p>SECURE FILE STORAGE</p>
+                            <h2 id="toolFileWorkspaceHeading">Upload or download a private file</h2>
+                        </div>
+                        <span>Client-side AES-256-GCM</span>
+                    </header>
+                    <div class="tool-file-workspace-grid">
+                        <div id="toolFileDropzone" class="tool-file-dropzone" role="button" tabindex="0" aria-label="Choose a local file to encrypt and upload">
+                            <span class="tool-file-dropzone-icon" aria-hidden="true">⇧</span>
+                            <strong>Upload a file from this computer</strong>
+                            <small>Drag and drop here or choose a file</small>
+                            <button id="toolFileChooseButton" type="button">Choose local file</button>
+                            <em>Maximum 20 MB · any file format</em>
+                        </div>
+                        <div class="tool-file-download-card">
+                            <span class="tool-file-download-icon" aria-hidden="true">↓</span>
+                            <strong>Download an encrypted file</strong>
+                            <p>Open My Files, enter the passphrase used during upload, and decrypt the original file to this computer.</p>
+                            <button id="toolFileOpenLibrary" type="button">Open My Files <span aria-hidden="true">→</span></button>
+                        </div>
+                    </div>
+                    <p id="toolFileStatus" class="tool-file-status" role="status" aria-live="polite">Files are encrypted locally before they are uploaded.</p>
+                </section>
+
+                <div class="tool-info-grid">
+                    <article><h2>ⓘ Operation details</h2><p id="toolOperationDetails">Algorithm: Caesar Cipher · Key: 3 · Ready to encrypt.</p></article>
+                    <article><h2>♧ How it works</h2><p id="toolHowItWorks">Caesar shifts each English letter by a fixed number. For example, A → D with key 3.</p></article>
+                    <article><h2>✓ Security tips</h2><p>Classical ciphers are educational only. Use AES-GCM for sensitive messages; never share your key.</p></article>
+                </div>
+            </section>
+
+            <section id="userFilesView" class="dashboard-view user-files-view" hidden>
+                <header class="user-files-heading">
+                    <div><p>SECURETEXT · PRIVATE FILES</p><h1>My <span>Files</span></h1><small>Encrypt any file format before secure cloud storage.</small></div>
+                    <div class="user-file-actions">
+                        <button id="userFileUploadButton" class="user-file-upload" type="button">↑ Upload File</button>
+                        <button id="userFileRefreshButton" type="button" aria-label="Refresh my files">↻ Refresh</button>
+                        <input id="userFileInput" type="file" hidden>
+                    </div>
+                </header>
+                <div class="user-file-metrics" aria-label="My file statistics">
+                    <article><span aria-hidden="true">▤</span><strong id="userFileCount">0</strong><small>Files</small></article>
+                    <article><span aria-hidden="true">▣</span><strong id="userFileEncryptedCount">0</strong><small>Encrypted</small></article>
+                    <article><span aria-hidden="true">↓</span><strong id="userFileDownloadedCount">0</strong><small>Downloaded this session</small></article>
+                    <article><span aria-hidden="true">▰</span><strong id="userFileTotalSize">0 B</strong><small>Original size</small></article>
+                </div>
+                <section class="panel user-files-panel" aria-label="Your encrypted files">
+                    <div class="user-files-toolbar">
+                        <label class="user-files-search"><span aria-hidden="true">⌕</span><input id="userFileSearch" type="search" placeholder="Search my files…" aria-label="Search files by name or type"></label>
+                        <div class="user-files-filters" role="group" aria-label="Filter files">
+                            <button type="button" class="is-active" data-user-file-filter="all" aria-pressed="true">All</button>
+                            <button type="button" data-user-file-filter="encrypted" aria-pressed="false">Encrypted</button>
+                            <button type="button" data-user-file-filter="downloaded" aria-pressed="false">Downloaded</button>
+                        </div>
+                    </div>
+                    <p id="userFilesFeedback" class="user-files-feedback" role="status" aria-live="polite">Files are encrypted in your browser before upload.</p>
+                    <div class="user-files-table-wrap">
+                        <table class="user-files-table">
+                            <thead><tr><th scope="col">File name</th><th scope="col">Type</th><th scope="col">Size</th><th scope="col">Status</th><th scope="col">Uploaded</th><th scope="col">Actions</th></tr></thead>
+                            <tbody id="userFilesRows"><tr><td class="user-files-empty" colspan="6">Your files load after sign-in.</td></tr></tbody>
+                        </table>
+                    </div>
+                    <footer class="user-files-pagination"><span id="userFilesRange">Showing 0 files</span><div><button id="userFilesPrevious" type="button" aria-label="Previous files page" disabled>‹</button><span id="userFilesPageLabel">1 / 1</span><button id="userFilesNext" type="button" aria-label="Next files page" disabled>›</button></div></footer>
+                </section>
+                <p class="user-files-privacy"><span aria-hidden="true">✓</span> Any file format is accepted up to 20 MB. The passphrase never leaves this browser; you must remember it to decrypt the file.</p>
+            </section>
+
+            <section id="notificationsView" class="dashboard-view" hidden>
+                <section class="notifications-hero" aria-labelledby="notificationsHeading">
+                    <nav class="notifications-breadcrumb" aria-label="Breadcrumb"><button type="button" data-view-target="overview"><span aria-hidden="true">⌂</span> Home</button><span aria-hidden="true">›</span><span>Notifications</span></nav>
+                    <div class="notifications-hero-main">
+                        <span class="notifications-hero-icon" aria-hidden="true">♢</span>
+                        <div><h1 id="notificationsHeading">Notifications</h1><p>Stay informed about your account and encryption activity.</p></div>
+                        <button id="markAllNotificationsRead" class="notifications-mark-all" type="button"><span aria-hidden="true">✓</span> Mark all as read</button>
+                    </div>
+                    <div class="notification-filter-tabs" role="group" aria-label="Filter notifications">
+                        <button type="button" data-notification-filter="all" aria-pressed="true">All <span id="notificationFilterAllCount">0</span></button>
+                        <button type="button" data-notification-filter="encryption" aria-pressed="false">Encryption <span id="notificationFilterEncryptionCount">0</span></button>
+                        <button type="button" data-notification-filter="decryption" aria-pressed="false">Decryption <span id="notificationFilterDecryptionCount">0</span></button>
+                        <button type="button" data-notification-filter="security" aria-pressed="false">Security <span id="notificationFilterSecurityCount">0</span></button>
+                    </div>
+                </section>
+                <div class="notifications-layout">
+                    <section class="notification-list-panel" aria-labelledby="notificationListHeading">
+                        <header><div><p>YOUR ACCOUNT</p><h2 id="notificationListHeading">Recent notifications</h2></div><span id="notificationUnreadSummary" class="notification-unread-summary">0 unread</span></header>
+                        <div id="notificationList" class="notification-list" aria-live="polite"></div>
+                        <p id="notificationsEmpty" class="notifications-empty" hidden>No notifications in this category yet.</p>
+                    </section>
+                    <aside class="notification-side-column">
+                        <section class="notification-security-panel">
+                            <div class="notification-security-art" aria-hidden="true"><span>✓</span></div>
+                            <p>SECURETEXT ACCOUNT</p>
+                            <h2 id="notificationSecurityTitle">Activity stays private</h2>
+                            <span id="notificationSecurityDescription">Your message text and cipher keys are not included in activity notifications.</span>
+                            <button type="button" data-view-target="tips">Review security tips <i aria-hidden="true">→</i></button>
+                        </section>
+                        <section class="notification-summary-panel" aria-labelledby="notificationSummaryHeading">
+                            <header><span aria-hidden="true">▤</span><h2 id="notificationSummaryHeading">Notification summary</h2></header>
+                            <div class="notification-summary-row"><span class="summary-security-mark" aria-hidden="true">✓</span><span><strong id="notificationSummarySecurity">0</strong><small>Security notices</small></span></div>
+                            <div class="notification-summary-row"><span class="summary-encryption-mark" aria-hidden="true">↑</span><span><strong id="notificationSummaryEncryption">0</strong><small>Encryptions</small></span></div>
+                            <div class="notification-summary-row"><span class="summary-decryption-mark" aria-hidden="true">↓</span><span><strong id="notificationSummaryDecryption">0</strong><small>Decryptions</small></span></div>
+                        </section>
+                    </aside>
+                </div>
+            </section>
+
+            <section id="activityView" class="dashboard-view" hidden>
+                <section class="activity-banner">
+                    <div><p>SECURETEXT · ACCOUNT ACTIVITY</p><h1>My <span>Activities</span></h1><small>Review your encryption and decryption activity. Message contents and keys are never included.</small></div>
+                    <div class="activity-banner-mark" aria-hidden="true">◷</div>
+                </section>
+                <section class="activity-metrics" aria-label="Activity totals">
+                    <article class="metric-card blue"><span class="metric-icon">◷</span><div><strong id="activityTotalCount">—</strong><small>Total Activities</small><em>Metadata only</em></div></article>
+                    <article class="metric-card green"><span class="metric-icon">↗</span><div><strong id="activityEncryptCount">—</strong><small>Encryptions</small><em>All time</em></div></article>
+                    <article class="metric-card violet"><span class="metric-icon">↙</span><div><strong id="activityDecryptCount">—</strong><small>Decryptions</small><em>All time</em></div></article>
+                    <article class="metric-card amber"><span class="metric-icon">✓</span><div><strong id="activitySuccessRate">—</strong><small>Success Rate</small><em id="activitySuccessDetail">Based on logged operations</em></div></article>
+                </section>
+                <section class="activity-analysis-grid">
+                    <article class="panel activity-history-chart-panel">
+                        <header><h2><span>◷</span> Activity Overview</h2><div class="activity-range-switch" role="group" aria-label="Activity chart range"><button type="button" data-history-range="7" aria-pressed="true">7D</button><button type="button" data-history-range="30" aria-pressed="false">30D</button><button type="button" data-history-range="90" aria-pressed="false">90D</button><button type="button" data-history-range="all" aria-pressed="false">All</button></div></header>
+                        <div id="historyActivityChart" class="chart history-chart" role="img" aria-label="Encryption and decryption activity chart">
+                            <svg id="historyActivityChartSvg" class="chart-svg" viewBox="0 0 700 150" preserveAspectRatio="none" aria-hidden="true">
+                                <defs><linearGradient id="historyEncryptionArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#28c8ff" stop-opacity=".26"></stop><stop offset="1" stop-color="#28c8ff" stop-opacity="0"></stop></linearGradient><linearGradient id="historyDecryptionArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a24df4" stop-opacity=".2"></stop><stop offset="1" stop-color="#a24df4" stop-opacity="0"></stop></linearGradient></defs>
+                                <g class="chart-gridlines"><line x1="38" y1="20" x2="690" y2="20"></line><line x1="38" y1="50" x2="690" y2="50"></line><line x1="38" y1="80" x2="690" y2="80"></line><line x1="38" y1="110" x2="690" y2="110"></line></g><g id="historyActivityChartSeries"></g><g id="historyActivityChartAxis"></g>
+                            </svg>
+                            <p id="historyActivityChartEmpty" class="chart-empty" hidden>No activity in this range.</p>
+                        </div>
+                        <div class="chart-legend"><span><i class="blue-dot"></i> Encryptions</span><span><i class="cyan-dot"></i> Decryptions</span></div>
+                    </article>
+                    <article class="panel activity-filter-panel">
+                        <header><h2><span>⌕</span> Filters</h2></header>
+                        <form id="activityFilterForm" class="activity-filter-grid">
+                            <label>Search<input id="activitySearch" type="search" placeholder="Algorithm or operation"></label>
+                            <label>Cipher type<select id="activityAlgorithm"><option value="all">All ciphers</option><option>Caesar Cipher</option><option>Monoalphabetic Substitution</option><option>Amharic Caesar Cipher</option><option>Amharic Monoalphabetic Substitution</option><option>AES-256-GCM</option></select></label>
+                            <label>Action<select id="activityOperation"><option value="all">All actions</option><option value="Encryption">Encryptions</option><option value="Decryption">Decryptions</option></select></label>
+                            <label>Date range<select id="activityDateRange"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="all">All activity</option></select></label>
+                            <button class="activity-apply-button" type="submit">⌕ Apply filters</button>
+                        </form>
+                    </article>
+                </section>
+                <section class="activity-lower-grid">
+                    <article class="panel activity-records-panel">
+                        <header><h2><span>▤</span> Recent Activities</h2><button id="exportActivityButton" type="button">↓ Export metadata</button></header>
+                        <div class="activity-table-wrap">
+                            <table class="activity-table">
+                                <thead><tr><th>#</th><th>Type</th><th>Cipher</th><th>Date and time</th><th>Status</th><th>Actions</th></tr></thead>
+                                <tbody id="activityRows"></tbody>
+                            </table>
+                        </div>
+                        <p id="activityEmpty" class="empty-state" hidden>No activity matches these filters.</p>
+                        <footer class="activity-pagination"><span id="activityPageLabel">Showing 0 activities</span><div><button id="activityPreviousPage" type="button" disabled>← Previous</button><button id="activityNextPage" type="button" disabled>Next →</button></div></footer>
+                    </article>
+                    <aside class="panel activity-insights-panel">
+                        <header><h2><span>✓</span> Security Insights</h2></header>
+                        <div class="insights-mark" aria-hidden="true">✓</div>
+                        <strong id="activityInsightTitle">Your data stays private</strong>
+                        <ul><li>Only operation metadata is logged.</li><li>Message text and keys stay on your device.</li><li>Use AES-GCM for sensitive content.</li></ul>
+                        <button id="activityTipsButton" type="button">Security Tips →</button>
+                    </aside>
+                </section>
+            </section>
+
+            <section id="recordsView" class="dashboard-view" hidden>
+                <section class="records-banner">
+                    <div><p>SECURETEXT · LOCAL VAULT</p><h1>Saved <span>Records</span></h1><small>Your encrypted outputs stay in this browser, scoped to your account.</small></div>
+                    <div class="records-summary">
+                        <div><span class="records-summary-icon">✓</span><span><small>Total Records</small><strong id="recordsTotalCount">—</strong></span></div>
+                        <div><span class="records-summary-icon blue-summary">▣</span><span><small>Classical</small><strong id="classicalRecordCount">—</strong></span></div>
+                        <div><span class="records-summary-icon amber-summary">⌑</span><span><small>AES-GCM</small><strong id="aesRecordCount">—</strong></span></div>
+                    </div>
+                </section>
+                <form id="recordsFilterForm" class="records-filter-bar">
+                    <label class="records-search"><span>⌕</span><input id="recordSearch" type="search" placeholder="Search records…" aria-label="Search saved records"></label>
+                    <label><span class="visually-hidden">Filter by cipher type</span><select id="recordCipherFilter"><option value="all">All ciphers</option><option value="caesar">Caesar Cipher</option><option value="mono">Monoalphabetic Substitution</option><option value="am-caesar">Amharic Caesar Cipher</option><option value="am-mono">Amharic Substitution</option><option value="aes">AES-256-GCM</option></select></label>
+                    <label><span class="visually-hidden">Filter by action</span><select id="recordActionFilter"><option value="all">All actions</option><option value="saved">Saved</option></select></label>
+                    <label><span class="visually-hidden">Filter by date</span><select id="recordDateFilter"><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="90">Last 90 days</option><option value="all">All time</option></select></label>
+                    <button id="applyRecordFilters" class="activity-apply-button" type="submit">⌕ Apply filters</button>
+                    <button id="exportSavedRecords" class="records-export-button" type="button">↓ Export encrypted records</button>
+                </form>
+                <section class="records-layout">
+                    <article class="panel records-table-panel">
+                        <div class="activity-table-wrap">
+                            <table class="activity-table records-table">
+                                <thead><tr><th>#</th><th>Cipher Type</th><th>Action</th><th>Encrypted Preview</th><th>Date &amp; Time</th><th>Status</th><th>Actions</th></tr></thead>
+                                <tbody id="savedRecordsRows"></tbody>
+                            </table>
+                        </div>
+                        <p id="savedRecordsEmpty" class="empty-state" hidden>No saved records match these filters.</p>
+                        <footer class="activity-pagination"><span id="recordsPageLabel">Showing 0 records</span><div><button id="recordsPreviousPage" type="button" disabled>← Previous</button><button id="recordsNextPage" type="button" disabled>Next →</button></div></footer>
+                    </article>
+                    <aside class="panel record-details-panel">
+                        <header><h2><span>▤</span> Record Details</h2></header>
+                        <div id="recordDetailsEmpty" class="record-details-empty"><span>▤</span><p>Select a saved record to inspect its encrypted output.</p></div>
+                        <div id="recordDetailsBody" class="record-details-body" hidden>
+                            <h3 id="recordDetailTitle">—</h3>
+                            <dl><div><dt>Cipher Type</dt><dd id="recordDetailCipher">—</dd></div><div><dt>Action</dt><dd>Saved</dd></div><div><dt>Date &amp; Time</dt><dd id="recordDetailDate">—</dd></div><div><dt>Key</dt><dd>Not stored</dd></div></dl>
+                            <label for="recordDetailCiphertext">Ciphertext</label><pre id="recordDetailCiphertext"></pre>
+                            <div class="record-detail-actions"><button id="copyRecordDetail" type="button">▢ Copy</button><button id="openRecordDetail" type="button">↗ Open in Studio</button><button id="downloadRecordDetail" type="button">↓ Download</button></div>
+                        </div>
+                        <p class="record-details-privacy">Plaintext and cipher keys are never saved with these records.</p>
+                    </aside>
+                </section>
+            </section>
+
+            <section id="tipsView" class="dashboard-view" hidden>
+                <section class="tips-hero" aria-labelledby="tipsHeading">
+                    <div class="tips-hero-copy">
+                        <p class="tips-kicker">SECURETEXT · PRACTICAL SECURITY</p>
+                        <h1 id="tipsHeading">Protect what <span>matters.</span></h1>
+                        <p>Make better choices about encryption, keys, and the information you share.</p>
+                        <div class="tips-hero-actions"><button type="button" data-view-target="files">Explore AES-GCM <span aria-hidden="true">→</span></button><button type="button" data-view-target="tools">Open cipher tools <span aria-hidden="true">→</span></button></div>
+                    </div>
+                    <figure class="tips-visual">
+                        <img src="assets/images/encryption-flow.png" alt="A secret key encrypts plaintext into ciphertext, which is decrypted back to plaintext by its recipient.">
+                        <figcaption>Encryption protects data when the algorithm and key are chosen carefully.</figcaption>
+                    </figure>
+                </section>
+                <section class="tips-alert" aria-label="Important security notice">
+                    <span class="tips-alert-icon" aria-hidden="true">!</span>
+                    <div><strong>Caesar and substitution ciphers are not secure for private information.</strong><p>They are useful for learning, but can be broken easily. Use authenticated encryption such as AES-GCM for sensitive data.</p></div>
+                    <button type="button" data-view-target="files">Use AES-GCM with a file <span aria-hidden="true">→</span></button>
+                </section>
+                <div class="tips-content-grid">
+                    <article class="tips-practices" aria-labelledby="tipsPracticesHeading">
+                        <header><p>GOOD HABITS</p><h2 id="tipsPracticesHeading">A few steps make a real difference</h2></header>
+                        <ul class="tips-practice-list">
+                            <li><span class="tips-practice-icon key-practice" aria-hidden="true">⌑</span><div><strong>Protect your keys</strong><p>Use a unique, strong password. Never send a password or key in the same message as the data it protects.</p></div><b>01</b></li>
+                            <li><span class="tips-practice-icon data-practice" aria-hidden="true">▤</span><div><strong>Share less sensitive data</strong><p>Only include what the recipient needs, and verify who will receive it before sending.</p></div><b>02</b></li>
+                            <li><span class="tips-practice-icon account-practice" aria-hidden="true">✓</span><div><strong>Check your account and device</strong><p>Sign out on shared devices, keep your browser updated, and review account activity regularly.</p></div><b>03</b></li>
+                            <li><span class="tips-practice-icon record-practice" aria-hidden="true">◷</span><div><strong>Know what is stored</strong><p>SecureText logs operation metadata only. Your plaintext and cipher keys are not included in activity records.</p></div><b>04</b></li>
+                        </ul>
+                    </article>
+                    <aside class="tips-side-panel">
+                        <div class="tips-side-mark" aria-hidden="true"><span>✓</span></div>
+                        <p class="tips-kicker">SECURETEXT PRIVACY</p>
+                        <h2>Your message stays yours.</h2>
+                        <p>Dashboard cipher operations run locally in your browser. Firebase activity records contain the operation type and cipher, not message content or keys.</p>
+                        <div class="tips-privacy-status"><i></i><span>Message content is not logged</span></div>
+                        <button type="button" data-view-target="tools">Go to encryption tools <span aria-hidden="true">→</span></button>
+                    </aside>
+                </div>
+            </section>
+
+            <section id="helpView" class="dashboard-view" hidden>
+                <section class="help-hero" aria-labelledby="helpHeading">
+                    <div class="help-agent-art" aria-hidden="true">
+                        <svg viewBox="0 0 150 170" focusable="false">
+                            <defs><linearGradient id="helpAgentSuit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14ddff"></stop><stop offset="1" stop-color="#0866d8"></stop></linearGradient><radialGradient id="helpAgentFace"><stop stop-color="#0c477a"></stop><stop offset="1" stop-color="#031831"></stop></radialGradient></defs>
+                            <circle cx="75" cy="60" r="39" fill="url(#helpAgentFace)" stroke="#21d9ff" stroke-width="4"></circle>
+                            <path d="M39 59a36 36 0 0 1 72 0M44 76V54a31 31 0 0 0 62 0v22" fill="none" stroke="#26cfff" stroke-width="7" stroke-linecap="round"></path>
+                            <rect x="34" y="58" width="13" height="26" rx="6" fill="#158df2" stroke="#76f4ff" stroke-width="2"></rect><rect x="103" y="58" width="13" height="26" rx="6" fill="#158df2" stroke="#76f4ff" stroke-width="2"></rect>
+                            <path d="M20 169v-23c0-25 21-43 55-43s55 18 55 43v23Z" fill="url(#helpAgentSuit)" stroke="#28dfff" stroke-width="3"></path>
+                            <path d="m61 104 14 17 14-17-6 28H67Z" fill="#041b3a"></path><path d="m75 120-10 14 10 16 10-16Z" fill="#effaff"></path>
+                            <path d="M53 51q22-20 44 0M60 81q15 9 30 0" fill="none" stroke="#28d9ff" stroke-width="3" stroke-linecap="round"></path>
+                            <circle cx="60" cy="63" r="3" fill="#5af0ff"></circle><circle cx="90" cy="63" r="3" fill="#5af0ff"></circle>
+                        </svg>
+                    </div>
+                    <div class="help-hero-copy">
+                        <p class="help-kicker">SECURETEXT · HELP CENTER</p>
+                        <h1 id="helpHeading">Help &amp; <span>Support</span></h1>
+                        <p>Get clear answers about your ciphers, account, and privacy.</p>
+                        <div class="help-trust-badge"><span aria-hidden="true">✓</span> Private by design <i></i> Clear, reliable support</div>
+                    </div>
+                    <div class="help-hero-art" aria-hidden="true">
+                        <div class="help-art-orbit orbit-one"></div>
+                        <div class="help-art-orbit orbit-two"></div>
+                        <div class="help-art-grid"></div>
+                        <span class="help-art-chip cipher-chip">A <i>→</i> D<small>CAESAR SHIFT</small></span>
+                        <div class="help-art-shield">
+                            <svg viewBox="0 0 96 112" focusable="false">
+                                <path d="M48 5 84 19v31c0 25-15 43-36 56C27 93 12 75 12 50V19L48 5Z" fill="url(#helpShieldFill)" stroke="#43dfff" stroke-width="3"></path>
+                                <path d="M48 28a13 13 0 0 0-13 13v8h-4v24h34V49h-4v-8a13 13 0 0 0-13-13Zm-7 21v-8a7 7 0 0 1 14 0v8Z" fill="#ecfbff"></path>
+                                <circle cx="48" cy="61" r="4" fill="#1683da"></circle>
+                                <path d="M48 64v6" stroke="#1683da" stroke-width="3" stroke-linecap="round"></path>
+                                <defs><linearGradient id="helpShieldFill" x1="20" y1="15" x2="78" y2="93" gradientUnits="userSpaceOnUse"><stop stop-color="#1476c8"></stop><stop offset="1" stop-color="#071d3c"></stop></linearGradient></defs>
+                            </svg>
+                        </div>
+                        <span class="help-art-chip key-chip">KEY <strong>•••</strong><small>KEEP IT PRIVATE</small></span>
+                        <div class="help-art-spark spark-one"></div>
+                        <div class="help-art-spark spark-two"></div>
+                        <span class="help-art-label">LEARN THE CIPHER<br><strong>KNOW THE LIMITS</strong></span>
+                    </div>
+                </section>
+
+                <div class="help-primary-grid">
+                    <section class="help-panel help-faq-panel" aria-labelledby="helpFaqHeading">
+                        <header class="help-panel-heading">
+                            <span class="help-heading-icon" aria-hidden="true">?</span>
+                            <div><p>NEED A QUICK ANSWER?</p><h2 id="helpFaqHeading">Frequently asked questions</h2></div>
+                            <button id="helpExpandAll" class="help-view-all" type="button" aria-expanded="false"><span id="helpExpandAllLabel">View All</span><span aria-hidden="true">→</span></button>
+                        </header>
+                        <div class="help-faq-list">
+                            <details class="help-faq">
+                                <summary><span class="faq-index">01</span><span>How do I encrypt or decrypt a message?</span><i aria-hidden="true">⌄</i></summary>
+                                <div class="help-faq-answer">Open <button type="button" data-view-target="tools">Encryption Tools</button>, choose Caesar or Monoalphabetic Substitution, enter the matching key, then select Encrypt or Decrypt. Decryption needs the same cipher and key used to create the ciphertext.</div>
+                            </details>
+                            <details class="help-faq">
+                                <summary><span class="faq-index">02</span><span>What is the difference between the two ciphers?</span><i aria-hidden="true">⌄</i></summary>
+                                <div class="help-faq-answer">Caesar moves each letter by a fixed shift from 0 to 25. Monoalphabetic Substitution replaces each letter using a custom alphabet containing every A–Z letter exactly once.</div>
+                            </details>
+                            <details class="help-faq">
+                                <summary><span class="faq-index">03</span><span>What should I use as my key?</span><i aria-hidden="true">⌄</i></summary>
+                                <div class="help-faq-answer">For Caesar, use the same shift number (0–25) for both directions. For substitution, use a 26-letter permutation; the tool checks that every letter appears exactly once. Keep your key private.</div>
+                            </details>
+                            <details class="help-faq">
+                                <summary><span class="faq-index">04</span><span>Is my message protected for sensitive information?</span><i aria-hidden="true">⌄</i></summary>
+                                <div class="help-faq-answer">Caesar and substitution ciphers are learning tools, not secure encryption. Do not use them for sensitive information. Use authenticated encryption such as AES-GCM for data that needs real protection.</div>
+                            </details>
+                            <details class="help-faq">
+                                <summary><span class="faq-index">05</span><span>Are my message and key uploaded or saved?</span><i aria-hidden="true">⌄</i></summary>
+                                <div class="help-faq-answer">Dashboard cipher operations run in your browser. Activity sync stores operation metadata only—not your plaintext or keys. Saved records contain ciphertext, and do not store the key.</div>
+                            </details>
+                        </div>
+                    </section>
+
+                    <aside class="help-panel help-contact-panel" aria-labelledby="helpContactHeading">
+                        <header class="help-panel-heading">
+                            <span class="help-heading-icon contact-icon" aria-hidden="true">✦</span>
+                            <div><p>WE'RE HERE TO HELP</p><h2 id="helpContactHeading">Contact support</h2></div>
+                        </header>
+                        <p class="help-contact-intro">Still have a question? Reach out and our support team will be glad to assist.</p>
+                        <a class="help-contact-method" href="mailto:support@aman.edu.et">
+                            <span class="contact-method-icon email-method" aria-hidden="true">✉</span>
+                            <span><small>EMAIL SUPPORT</small><strong>support@aman.edu.et</strong></span><i aria-hidden="true">↗</i>
+                        </a>
+                        <a class="help-contact-method" href="tel:+251912345678">
+                            <span class="contact-method-icon phone-method" aria-hidden="true">☎</span>
+                            <span><small>PHONE SUPPORT</small><strong>+251 912 345 678</strong></span><i aria-hidden="true">↗</i>
+                        </a>
+                        <div class="help-contact-method contact-location">
+                            <span class="contact-method-icon location-method" aria-hidden="true">⌖</span>
+                            <span><small>VISIT US</small><strong>Mekdela Amba University</strong></span>
+                        </div>
+                        <div class="help-contact-art" aria-hidden="true">
+                            <span class="help-contact-speech">We're here<br>to help!</span>
+                            <svg viewBox="0 0 180 170" focusable="false">
+                                <defs><linearGradient id="supportBot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5fdff"></stop><stop offset="1" stop-color="#67c8ff"></stop></linearGradient><linearGradient id="supportScreen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0753ad"></stop><stop offset="1" stop-color="#071d4c"></stop></linearGradient></defs>
+                                <path d="M56 48a34 34 0 0 1 68 0v20H56Z" fill="#092b66" stroke="#35d9ff" stroke-width="4"></path>
+                                <rect x="44" y="48" width="92" height="66" rx="24" fill="url(#supportScreen)" stroke="#54dfff" stroke-width="4"></rect>
+                                <rect x="35" y="64" width="13" height="31" rx="6" fill="#168df0" stroke="#66eaff" stroke-width="3"></rect><rect x="132" y="64" width="13" height="31" rx="6" fill="#168df0" stroke="#66eaff" stroke-width="3"></rect>
+                                <ellipse cx="71" cy="78" rx="6" ry="10" fill="#39dfff"></ellipse><ellipse cx="109" cy="78" rx="6" ry="10" fill="#39dfff"></ellipse><path d="M73 96q17 13 34 0" fill="none" stroke="#3fe3e9" stroke-width="4" stroke-linecap="round"></path>
+                                <path d="M48 143q3-25 42-25t42 25v19H48Z" fill="url(#supportBot)" stroke="#4acfff" stroke-width="3"></path>
+                                <path d="M125 131q21-24 32-8l-7 26q-11 13-27 4" fill="url(#supportBot)" stroke="#4acfff" stroke-width="3"></path>
+                                <path d="m150 119 9-16q4-6 8 0l-2 12 7-5q7-3 6 5l-11 22q-9 10-21 2" fill="url(#supportBot)" stroke="#4acfff" stroke-width="3" stroke-linejoin="round"></path>
+                                <rect x="59" y="141" width="59" height="22" rx="5" fill="url(#supportScreen)" stroke="#36baff" stroke-width="2"></rect><circle cx="88" cy="152" r="4" fill="#2ad9ff"></circle>
+                            </svg>
+                        </div>
+                        <div class="help-response-note"><i></i><span>Support is ready to help with your SecureText questions.</span></div>
+                    </aside>
+                </div>
+
+                <div class="help-resource-grid">
+                    <section class="help-panel help-guides-panel" aria-labelledby="helpGuidesHeading">
+                        <header class="help-panel-heading">
+                            <span class="help-heading-icon guide-icon" aria-hidden="true">↗</span>
+                            <div><p>LEARN AT YOUR PACE</p><h2 id="helpGuidesHeading">Quick guides</h2></div>
+                        </header>
+                        <button class="help-resource-link" type="button" data-view-target="tools"><span class="resource-icon">01</span><span><strong>Getting started with ciphers</strong><small>Choose an algorithm and run your first example</small></span><i aria-hidden="true">→</i></button>
+                        <button class="help-resource-link" type="button" data-view-target="tips"><span class="resource-icon">02</span><span><strong>Encryption best practices</strong><small>Understand keys, privacy, and safe sharing</small></span><i aria-hidden="true">→</i></button>
+                        <button class="help-resource-link" type="button" data-view-target="tips"><span class="resource-icon">03</span><span><strong>Security tips for users</strong><small>Simple ways to protect your account and data</small></span><i aria-hidden="true">→</i></button>
+                    </section>
+
+                    <section class="help-panel help-troubleshooting-panel" aria-labelledby="helpTroubleshootingHeading">
+                        <div class="troubleshooting-art" aria-hidden="true"><div class="trouble-ring"></div><span>!</span></div>
+                        <p class="help-kicker">LET'S GET YOU BACK ON TRACK</p>
+                        <h2 id="helpTroubleshootingHeading">Something not working?</h2>
+                        <p>Check your cipher and key, then try again. Need a hand? Send us a note and tell us what happened—never include your message or key.</p>
+                        <button class="help-outline-button" type="button" data-view-target="tools">Open encryption tools <span aria-hidden="true">→</span></button>
+                    </section>
+
+                    <section class="help-panel help-report-panel" aria-labelledby="helpReportHeading">
+                        <div class="report-art" aria-hidden="true"><span>!</span><i>✉</i></div>
+                        <p class="help-kicker">WE VALUE YOUR FEEDBACK</p>
+                        <h2 id="helpReportHeading">Report an issue</h2>
+                        <p>Found a bug or have a suggestion? Send our team a report. Please leave out private text and cipher keys.</p>
+                        <a class="help-primary-button" href="mailto:support@aman.edu.et?subject=SecureText%20support%20request&amp;body=Describe%20the%20issue%20without%20including%20message%20contents%20or%20cipher%20keys%3A%0A">Send a support request <span aria-hidden="true">↗</span></a>
+                    </section>
+                </div>
+                <p class="help-security-footnote"><span aria-hidden="true">✓</span> Your message and cipher keys are private. Please don't include them in a support request.</p>
+            </section>
+
+            <section id="aboutView" class="dashboard-view" hidden>
+                <section class="about-hero" aria-labelledby="aboutHeading">
+                    <div class="about-hero-copy">
+                        <nav class="about-breadcrumb" aria-label="Breadcrumb"><button type="button" data-view-target="overview"><span aria-hidden="true">⌂</span> Home</button><span aria-hidden="true">›</span><span>About</span></nav>
+                        <p class="about-kicker">SECURETEXT · COMPUTER SECURITY</p>
+                        <h1 id="aboutHeading">About Our<br><span>Computer Security</span></h1>
+                        <h2>Encrypt. Learn. Protect.</h2>
+                        <p>Explore how encryption works with hands-on classical ciphers and modern AES-GCM. SecureText makes it easier to learn the difference, practice safely, and understand what each method can protect.</p>
+                        <button class="about-primary-action" type="button" data-view-target="tools">Explore encryption tools <span aria-hidden="true">→</span></button>
+                    </div>
+                    <div class="about-hero-art" aria-hidden="true">
+                        <div class="about-art-glow"></div>
+                        <svg viewBox="0 0 560 330" role="img" focusable="false">
+                            <defs>
+                                <linearGradient id="aboutShield" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#28dafa"></stop><stop offset=".48" stop-color="#1269e7"></stop><stop offset="1" stop-color="#102c83"></stop></linearGradient>
+                                <linearGradient id="aboutLaptop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1bbcff"></stop><stop offset="1" stop-color="#102767"></stop></linearGradient>
+                                <radialGradient id="aboutGlobe"><stop stop-color="#138bff" stop-opacity=".56"></stop><stop offset="1" stop-color="#0a3f86" stop-opacity=".94"></stop></radialGradient>
+                                <filter id="aboutGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8" result="blur"></feGaussianBlur><feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+                            </defs>
+                            <g fill="none" stroke="#1685fa" stroke-opacity=".25">
+                                <path d="M0 74h560M0 118h560M0 162h560M0 206h560M0 250h560M40 0v330M92 0v330M144 0v330M196 0v330M248 0v330M300 0v330M352 0v330M404 0v330M456 0v330M508 0v330"></path>
+                            </g>
+                            <g transform="translate(390 105)">
+                                <circle r="105" fill="url(#aboutGlobe)" stroke="#1c9cff" stroke-opacity=".65" stroke-width="2"></circle>
+                                <ellipse rx="105" ry="42" stroke="#20bafa" stroke-opacity=".65"></ellipse>
+                                <ellipse rx="48" ry="105" stroke="#20bafa" stroke-opacity=".48"></ellipse>
+                                <path d="M-95-42h190M-103 0h206M-95 42h190" stroke="#20bafa" stroke-opacity=".45"></path>
+                                <path d="M-54-69-30-78l13 12 23-7 11 15-7 14-18 4-5 20-20 1-12-15-16-2-10-15 13-11ZM32 30l25-9 23 14-7 25-18 11-2 23-17-8-10-25-16-10Z" fill="#25bfff" fill-opacity=".55" stroke="#61e7ff" stroke-opacity=".6"></path>
+                            </g>
+                            <ellipse cx="267" cy="273" rx="208" ry="25" fill="#087de0" fill-opacity=".12" stroke="#17c7ff" stroke-opacity=".6" stroke-width="2"></ellipse>
+                            <ellipse cx="267" cy="273" rx="156" ry="15" fill="none" stroke="#30dfff" stroke-opacity=".8" stroke-width="2"></ellipse>
+                            <g filter="url(#aboutGlow)">
+                                <path d="m246 39 69 25v62c0 49-28 84-69 111-41-27-69-62-69-111V64l69-25Z" fill="url(#aboutShield)" stroke="#56eaff" stroke-width="4"></path>
+                                <path d="m246 54 55 20v52c0 38-21 66-55 89-34-23-55-51-55-89V74l55-20Z" fill="#071b3a" fill-opacity=".66" stroke="#80f3ff" stroke-opacity=".75" stroke-width="2"></path>
+                                <path d="M246 84a22 22 0 0 0-22 22v13h-8v39h60v-39h-8v-13a22 22 0 0 0-22-22Zm-12 35v-13a12 12 0 0 1 24 0v13Z" fill="#d5faff"></path>
+                                <circle cx="246" cy="137" r="5" fill="#0872cb"></circle>
+                                <path d="M246 141v8" stroke="#0872cb" stroke-width="4" stroke-linecap="round"></path>
+                            </g>
+                            <path d="M62 274h149l22 21H40l22-21Z" fill="url(#aboutLaptop)" stroke="#54dfff" stroke-width="2"></path>
+                            <path d="M77 269V204q0-7 8-7h112q8 0 8 7v65" fill="#081a35" stroke="#32c9ff" stroke-width="3"></path>
+                            <rect x="91" y="210" width="100" height="47" rx="4" fill="#0c2e62" stroke="#217de1"></rect>
+                            <path d="M129 222a11 11 0 0 1 22 0v6h-22v-6Zm-5 6h32v20h-32z" fill="#42dfff"></path>
+                            <circle cx="140" cy="237" r="3" fill="#073064"></circle>
+                            <ellipse cx="267" cy="292" rx="96" ry="5" fill="#27d9ff" fill-opacity=".45"></ellipse>
+                        </svg>
+                        <span class="about-art-label">PRIVACY BY DESIGN <i></i> BUILT TO LEARN</span>
+                    </div>
+                </section>
+
+                <div class="about-principles-grid">
+                    <article class="about-info-card mission-card">
+                        <span class="about-info-icon" aria-hidden="true">◎</span>
+                        <h2>Our Mission</h2>
+                        <p>Make cryptography approachable with practical tools that explain how ciphers work and where their limits are.</p>
+                    </article>
+                    <article class="about-info-card vision-card">
+                        <span class="about-info-icon" aria-hidden="true">◉</span>
+                        <h2>Our Vision</h2>
+                        <p>A more privacy-aware digital world where people can make informed choices about protecting their information.</p>
+                    </article>
+                    <article class="about-info-card values-card">
+                        <span class="about-info-icon" aria-hidden="true">◇</span>
+                        <h2>Our Values</h2>
+                        <ul><li>Security with honest limitations</li><li>Accessible learning</li><li>Privacy by design</li><li>Trust through clarity</li></ul>
+                    </article>
+                    <figure class="about-campus-card" aria-label="Mekdela Amba University campus">
+                        <div class="about-campus-art" aria-hidden="true">
+                            <svg viewBox="0 0 480 220" focusable="false">
+                                <defs><linearGradient id="campusSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#65c8ff"></stop><stop offset="1" stop-color="#d9f3ff"></stop></linearGradient><linearGradient id="campusWall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f8ef"></stop><stop offset="1" stop-color="#c6d6d1"></stop></linearGradient></defs>
+                                <rect width="480" height="220" fill="url(#campusSky)"></rect>
+                                <circle cx="390" cy="38" r="21" fill="#fff1b1" fill-opacity=".86"></circle>
+                                <path d="M0 128q88-48 175 2t155-4q73-33 150-3v97H0Z" fill="#88b885"></path>
+                                <path d="M34 65h410v112H34z" fill="url(#campusWall)" stroke="#839c9f" stroke-width="2"></path>
+                                <path d="M20 64 238 26 460 64Z" fill="#3a7095" stroke="#bdefff" stroke-width="2"></path>
+                                <path d="M212 26h52v-14h-52z" fill="#eff5ef"></path>
+                                <path d="M53 82h362v13H53z" fill="#3d819f"></path>
+                                <g fill="#15618a" stroke="#8edcff" stroke-width="2">
+                                    <path d="M58 106h29v39H58zM101 106h29v39h-29zM144 106h29v39h-29zM187 106h29v39h-29zM264 106h29v39h-29zM307 106h29v39h-29zM350 106h29v39h-29zM393 106h17v39h-17z"></path>
+                                </g>
+                                <path d="M222 98h34v79h-34z" fill="#e4eee8" stroke="#9db2b0" stroke-width="2"></path>
+                                <path d="M228 106h22v71h-22z" fill="#1f6186"></path>
+                                <path d="M0 177h480v43H0z" fill="#647c50"></path>
+                                <g fill="#1e644e"><circle cx="24" cy="126" r="32"></circle><circle cx="55" cy="137" r="24"></circle><circle cx="444" cy="122" r="34"></circle><circle cx="415" cy="139" r="23"></circle></g>
+                                <g fill="#876f55"><path d="M21 142h7v36h-7zM441 141h7v37h-7z"></path></g>
+                                <path d="M0 193q120-23 240 0t240 0v27H0Z" fill="#334e42" fill-opacity=".6"></path>
+                            </svg>
+                        </div>
+                        <figcaption><strong>Mekdela Amba University</strong><span>Computer Security learning initiative</span></figcaption>
+                    </figure>
+                </div>
+
+                <div class="about-bottom-grid">
+                    <section class="about-impact-panel" aria-labelledby="aboutImpactHeading">
+                        <header><span aria-hidden="true">▥</span><div><p>OUR IMPACT</p><h2 id="aboutImpactHeading">Built for hands-on learning</h2></div></header>
+                        <div class="about-impact-grid">
+                            <article><span class="impact-symbol local-symbol" aria-hidden="true">⌁</span><div><strong>3 algorithms</strong><small>Classical and modern</small></div></article>
+                            <article><span class="impact-symbol ethiopic-symbol" aria-hidden="true">245</span><div><strong>245 forms</strong><small>Ethiopic learning set</small></div></article>
+                            <article><span class="impact-symbol aes-symbol" aria-hidden="true">✓</span><div><strong>256-bit</strong><small>AES-GCM keys</small></div></article>
+                            <article><span class="impact-symbol cipher-symbol" aria-hidden="true">⌂</span><div><strong>Local</strong><small>Message processing</small></div></article>
+                        </div>
+                    </section>
+                    <aside class="about-impact-quote" aria-label="SecureText mission quote">
+                        <span aria-hidden="true">“</span>
+                        <p>Together, let's build a more secure digital future.</p>
+                        <i></i>
+                    </aside>
+                </div>
+            </section>
+
+            <section id="profileView" class="dashboard-view" hidden>
+                <section class="profile-hero" aria-labelledby="profileHeading">
+                    <div class="profile-hero-copy">
+                        <p>SECURETEXT · ACCOUNT PROTECTION</p>
+                        <h1 id="profileHeading">Profile <span>Settings</span></h1>
+                        <div>Manage your account, verification, and sign-in security.</div>
+                        <small><i></i><span id="profileBannerStatus">Signed-in account</span><b></b><span id="profileBannerProvider">Firebase Authentication</span></small>
+                    </div>
+                    <div class="profile-hero-art" aria-hidden="true"><span class="profile-hero-shield"><b>✓</b></span><span class="profile-hero-quote">Security is not an option,<br><strong>it's a priority.</strong></span><i></i></div>
+                </section>
+                <div class="profile-settings-grid">
+                    <section class="profile-card account-information" aria-labelledby="profileAccountHeading">
+                        <header><span class="profile-section-icon">◉</span><div><h2 id="profileAccountHeading">Account Information</h2><p>Your identity for this SecureText session.</p></div></header>
+                        <div class="profile-account-body">
+                            <div class="profile-photo-column">
+                                <div class="profile-avatar-wrap"><img id="profilePhoto" alt="" hidden><span id="profileAvatarLarge">S</span></div>
+                                <label class="profile-photo-field" for="profilePhotoUrl">Profile photo URL<input id="profilePhotoUrl" type="url" inputmode="url" placeholder="https://…" autocomplete="url"></label>
+                            </div>
+                            <form id="profileDetailsForm" class="profile-details-form">
+                                <dl class="profile-fields">
+                                    <div><dt><label for="profileDisplayName">Full name</label></dt><dd><input id="profileDisplayName" name="displayName" type="text" autocomplete="name" maxlength="80" required></dd></div>
+                                    <div><dt>Email address</dt><dd id="profileEmailLarge">Loading…</dd></div>
+                                    <div><dt>Phone number</dt><dd id="profilePhoneNumber">Not provided</dd></div>
+                                    <div><dt>Workspace role</dt><dd>Account member</dd></div>
+                                </dl>
+                                <button class="profile-save-button" type="submit">Save profile changes <span aria-hidden="true">→</span></button>
+                            </form>
+                        </div>
+                        <p id="profileDetailsFeedback" class="profile-action-feedback" role="status" aria-live="polite" hidden></p>
+                        <div class="profile-verification-row">
+                            <span id="profileVerificationMark" class="profile-verification-mark">✓</span>
+                            <span><strong id="profileVerificationState">Checking verification</strong><small id="profileVerificationHelp">Email verification improves account recovery.</small></span>
+                            <button id="profileResendVerification" type="button" hidden>Resend email</button>
+                        </div>
+                        <p id="profileVerificationFeedback" class="profile-action-feedback" role="status" aria-live="polite" hidden></p>
+                    </section>
+
+                    <aside class="profile-card profile-security-overview" aria-labelledby="profileSecurityHeading">
+                        <header><span class="profile-section-icon security-icon">✓</span><div><h2 id="profileSecurityHeading">Security Overview</h2><p>Current account signals</p></div></header>
+                        <div class="profile-security-art" aria-hidden="true"><span>✓</span></div>
+                        <dl class="profile-security-facts">
+                            <div><dt>Account status</dt><dd id="profileSecurityState" data-state="checking">Checking</dd></div>
+                            <div><dt>Email verification</dt><dd id="profileSecurityVerification">Checking</dd></div>
+                            <div><dt>Two-factor authentication</dt><dd id="profileSecurityMfa" data-state="attention">Checking</dd></div>
+                            <div><dt>Last sign-in</dt><dd id="profileSecurityLastLogin">Not available</dd></div>
+                        </dl>
+                        <div class="profile-security-note"><i></i><span>Sign-in is managed by <strong id="profileSecurityProvider">Firebase</strong>.</span></div>
+                    </aside>
+
+                    <section class="profile-card profile-password-card" aria-labelledby="profilePasswordHeading">
+                        <header><span class="profile-section-icon password-icon">⌑</span><div><h2 id="profilePasswordHeading">Password &amp; Recovery</h2><p>Use your sign-in provider to keep credentials protected.</p></div></header>
+                        <div class="profile-password-content">
+                            <form id="profilePasswordForm" class="profile-password-form">
+                                <label for="profileCurrentPassword">Current password<input id="profileCurrentPassword" type="password" autocomplete="current-password" required></label>
+                                <label for="profileNewPassword">New password<input id="profileNewPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+                                <label for="profileConfirmPassword">Confirm new password<input id="profileConfirmPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+                                <div class="profile-password-actions"><button class="profile-save-button" type="submit">Update password <span aria-hidden="true">→</span></button><button id="profilePasswordClear" class="profile-password-clear" type="reset">Reset form</button><button id="profilePasswordReset" class="profile-reset-link" type="button" hidden>Send reset link</button></div>
+                            </form>
+                            <aside class="profile-password-requirements" aria-label="Password requirements">
+                                <strong>Password requirements</strong>
+                                <ul><li id="profilePasswordRuleLength">At least 8 characters</li><li id="profilePasswordRuleCase">Uppercase and lowercase letters</li><li id="profilePasswordRuleNumber">At least one number</li><li id="profilePasswordRuleSymbol">At least one special character</li></ul>
+                            </aside>
+                        </div>
+                        <p id="profilePasswordProviderNote" class="profile-password-provider-note" hidden></p>
+                        <p id="profilePasswordFeedback" class="profile-action-feedback" role="status" aria-live="polite" hidden></p>
+                    </section>
+
+                    <section class="profile-card profile-account-actions" aria-labelledby="profileActionsHeading">
+                        <header><span class="profile-section-icon actions-icon">⚙</span><div><h2 id="profileActionsHeading">Additional Settings</h2><p>Manage your session and account records.</p></div></header>
+                        <button id="profileViewActivity" class="profile-setting-action" type="button"><span class="profile-setting-symbol">◷</span><span><strong>Review account activity</strong><small>See recent encryption operations</small></span><b aria-hidden="true">›</b></button>
+                        <button id="profileExportActivity" class="profile-setting-action" type="button"><span class="profile-setting-symbol export-symbol">↓</span><span><strong>Download activity report</strong><small>Export operation metadata only</small></span><b aria-hidden="true">›</b></button>
+                        <button id="dashboardSignOut" class="profile-setting-action signout-action" type="button"><span class="profile-setting-symbol signout-symbol">↗</span><span><strong>Sign out</strong><small>End this session on this device</small></span><b aria-hidden="true">›</b></button>
+                    </section>
+                </div>
+            </section>
+        </div>
+        <footer class="dashboard-footer" aria-label="Dashboard footer">
+            <span>© SecureText</span>
+            <span>Private by design · Computer Security</span>
+        </footer>
+    </main>
+
+    <dialog id="userFilePassphraseDialog" class="activity-details-dialog user-file-passphrase-dialog" aria-labelledby="userFilePassphraseTitle">
+        <form id="userFilePassphraseForm" class="user-file-passphrase-form">
+            <header><div><p>SECURETEXT · PRIVATE FILES</p><h2 id="userFilePassphraseTitle">Encrypt and upload</h2></div><button id="userFilePassphraseClose" type="button" aria-label="Close file passphrase dialog">×</button></header>
+            <p id="userFilePassphraseDescription" class="user-file-passphrase-description"></p>
+            <label for="userFilePassphrase"><span id="userFilePassphraseLabel">New passphrase</span><input id="userFilePassphrase" type="password" minlength="12" autocomplete="new-password" required></label>
+            <label id="userFilePassphraseConfirmField" for="userFilePassphraseConfirm">Confirm passphrase<input id="userFilePassphraseConfirm" type="password" minlength="12" autocomplete="new-password" required></label>
+            <p id="userFilePassphraseFeedback" class="user-file-passphrase-feedback" role="alert" aria-live="polite"></p>
+            <div class="user-file-passphrase-actions"><button id="userFilePassphraseCancel" type="button">Cancel</button><button id="userFilePassphraseSubmit" type="submit">Encrypt and upload</button></div>
+        </form>
+    </dialog>
+    <dialog id="activityDetailsDialog" class="activity-details-dialog" aria-labelledby="activityDetailsTitle">
+        <div class="activity-details-shell">
+            <header><div><p>ACTIVITY METADATA</p><h2 id="activityDetailsTitle">Operation details</h2></div><button id="closeActivityDetails" type="button" aria-label="Close activity details">×</button></header>
+            <dl><div><dt>Operation</dt><dd id="activityDetailOperation">—</dd></div><div><dt>Cipher</dt><dd id="activityDetailAlgorithm">—</dd></div><div><dt>Status</dt><dd id="activityDetailStatus">—</dd></div><div><dt>Date and time</dt><dd id="activityDetailTime">—</dd></div></dl>
+            <p>Message contents, ciphertext, and keys are intentionally excluded from the activity log.</p>
+            <button id="closeActivityDetailsAction" class="activity-apply-button" type="button">Close</button>
+        </div>
+    </dialog>
+
+    <div id="dashboardError" class="dashboard-error" role="alert" hidden>
+        <strong>Firebase sign-in is not configured</strong>
+        <p>Add the Firebase web app config to <code>assets/js/firebase/firebase.js</code>, then return to sign in.</p>
+        <a href="index.html">Go to login</a>
+    </div>
+
+    <script type="module" src="assets/js/dashboard/dashboard.js"></script>
+</body>
+</html>
