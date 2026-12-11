@@ -1030,7 +1030,7 @@
             <div>
                 <p class="eyebrow">SECURETEXT ACCOUNT</p>
                 <h2 id="accountDialogTitle">Your secure workspace</h2>
-                <p class="account-dialog-subtitle">Sign in to sync your activity metadata across your devices.</p>
+                <p id="accountDialogSubtitle" class="account-dialog-subtitle">Sign in to sync your activity metadata across your devices.</p>
             </div>
             <button id="closeAccountDialog" class="account-close" type="button" aria-label="Close account dialog">×</button>
         </div>
@@ -1039,6 +1039,13 @@
             <div id="authModeSwitch" class="auth-mode-switch" role="group" aria-label="Authentication mode">
                 <button type="button" id="showSignIn" class="is-active" aria-pressed="true">Sign in</button>
                 <button type="button" id="showRegister" aria-pressed="false">Create account</button>
+            </div>
+            <div id="passwordResetIntro" class="password-reset-intro" hidden>
+                <span class="password-reset-icon" aria-hidden="true">↗</span>
+                <div>
+                    <strong>Secure account recovery</strong>
+                    <p>Enter your account email. We’ll send you a password reset link if an account matches.</p>
+                </div>
             </div>
             <form id="emailAuthForm" class="account-form" novalidate>
                 <p id="authFeedback" class="auth-feedback" role="alert" aria-live="polite"></p>
