@@ -53,6 +53,9 @@ const feedbackElements = [$("authFeedback"), $("signedInFeedback")].filter(Boole
 const submitButton = $("emailAuthSubmit");
 const resetButton = $("resetPasswordButton");
 const returnToSignInButton = $("returnToSignInButton");
+const dialogTitle = $("accountDialogTitle");
+const dialogSubtitle = $("accountDialogSubtitle");
+const passwordResetIntro = $("passwordResetIntro");
 const googleButton = $("googleAuthButton");
 const googleButtonLabel = $("googleAuthLabel");
 const signOutButton = $("signOutButton");
@@ -146,6 +149,18 @@ function render() {
     setInputValue(confirmPasswordInput, authStore.fields.confirmPassword);
 
     modeSwitch.hidden = forgotPassword;
+    dialog.dataset.authMode = authStore.mode;
+    dialogTitle.textContent = forgotPassword
+        ? "Reset your password"
+        : registering
+            ? "Create your account"
+            : "Your secure workspace";
+    dialogSubtitle.textContent = forgotPassword
+        ? "Recover access to your SecureText account."
+        : registering
+            ? "Create an account to sync your activity metadata."
+            : "Sign in to sync your activity metadata across your devices.";
+    passwordResetIntro.hidden = !forgotPassword;
     signInTab.classList.toggle("is-active", authStore.mode === "signin");
     registerTab.classList.toggle("is-active", registering);
     signInTab.setAttribute("aria-pressed", String(authStore.mode === "signin"));
@@ -563,7 +578,7 @@ emailForm?.addEventListener("submit", async (event) => {
             setState({
                 status: "success",
                 activeRequest: null,
-                banner: banner("success", "If an account exists for this email, a password reset link has been sent.")
+                banner: banner("success", "Check your inbox for a secure password reset link. If no email arrives, check your spam folder.")
             });
         } catch (error) {
             setState({
